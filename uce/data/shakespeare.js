@@ -1,12 +1,12 @@
 // Generated from data/shakespeare.json; refresh with python3 scripts/generate-data.py
 window.uceSiteData = window.uceSiteData || {};
 window.uceSiteData.shakespeare = {
-  "model": "klpeng/uce-gemma-80k",
-  "model_revision": "040d2ce65439130ec211caf3349aca0e0dc53b2a",
-  "threshold": 0.92,
+  "model": "klpeng/uce-gemma",
+  "model_revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+  "threshold": 0.92278,
   "source_url": "https://www.gutenberg.org/ebooks/100",
   "eligible_count": 28098,
-  "rules": "At least five words; not prefatory prose; acts I–V only. Active when saved top-128 score is strictly > 0.92.",
+  "rules": "At least five words, excluding prefatory prose, acts I–V only. Active when saved score is strictly > 0.92278.",
   "relative_prevalence": "Act prevalence divided by pooled prevalence across all included play/act passages.",
   "play_order": "Approximate composition order from the source bundle.",
   "source_hashes": {
@@ -1006,10 +1006,10 @@ window.uceSiteData.shakespeare = {
   ],
   "concepts": [
     {
-      "concept_id": 64590,
+      "concept_id": 97,
       "label": "Romantic love and relationships",
       "original_label": "Romantic love and relationships",
-      "active_count": 2600,
+      "active_count": 2558,
       "counts": [
         [
           30,
@@ -1027,21 +1027,21 @@ window.uceSiteData.shakespeare = {
         ],
         [
           3,
-          3,
-          24,
-          9,
+          2,
+          23,
+          8,
           8
         ],
         [
           36,
           62,
-          41,
+          40,
           32,
-          28
+          27
         ],
         [
           5,
-          15,
+          14,
           4,
           8,
           5
@@ -1054,9 +1054,9 @@ window.uceSiteData.shakespeare = {
           13
         ],
         [
-          22,
+          21,
           11,
-          14,
+          13,
           21,
           2
         ],
@@ -1071,20 +1071,20 @@ window.uceSiteData.shakespeare = {
           13,
           8,
           13,
-          28,
+          27,
           32
         ],
         [
           29,
           26,
-          38,
+          37,
           11,
           17
         ],
         [
-          39,
-          50,
-          36,
+          38,
+          47,
+          35,
           16,
           17
         ],
@@ -1105,7 +1105,7 @@ window.uceSiteData.shakespeare = {
         [
           14,
           17,
-          22,
+          21,
           12,
           14
         ],
@@ -1125,7 +1125,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           22,
-          46,
+          43,
           24,
           29,
           28
@@ -1134,25 +1134,25 @@ window.uceSiteData.shakespeare = {
           2,
           2,
           4,
-          7,
-          28
+          6,
+          27
         ],
         [
           22,
           8,
-          56,
+          54,
           30,
           31
         ],
         [
           11,
           9,
-          5,
+          4,
           7,
           4
         ],
         [
-          12,
+          11,
           13,
           17,
           8,
@@ -1162,12 +1162,12 @@ window.uceSiteData.shakespeare = {
           18,
           26,
           34,
-          11,
+          10,
           10
         ],
         [
-          23,
-          41,
+          22,
+          40,
           25,
           2,
           10
@@ -1175,7 +1175,7 @@ window.uceSiteData.shakespeare = {
         [
           22,
           3,
-          34,
+          32,
           31,
           14
         ],
@@ -1190,18 +1190,18 @@ window.uceSiteData.shakespeare = {
           10,
           19,
           9,
-          4,
-          9
+          3,
+          8
         ],
         [
           23,
-          19,
+          18,
           12,
           8,
           24
         ],
         [
-          12,
+          11,
           5,
           3,
           9,
@@ -1219,18 +1219,18 @@ window.uceSiteData.shakespeare = {
           1,
           4,
           4,
-          3
+          2
         ],
         [
           18,
           20,
-          20,
+          19,
           10,
           4
         ],
         [
           4,
-          10,
+          9,
           1,
           6,
           7
@@ -1240,7 +1240,7 @@ window.uceSiteData.shakespeare = {
           16,
           3,
           16,
-          7
+          6
         ],
         [
           21,
@@ -1258,7 +1258,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           4,
-          6,
+          5,
           5,
           3,
           2
@@ -1272,9 +1272,9 @@ window.uceSiteData.shakespeare = {
         ],
         [
           12,
-          30,
-          27,
-          16,
+          29,
+          26,
+          15,
           29
         ]
       ],
@@ -1372,296 +1372,305 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 30095,
-      "label": "Sadness and expressions of sorrow",
-      "original_label": "Sadness and expressions of sorrow",
-      "active_count": 2281,
+      "concept_id": 11800,
+      "label": "Grief and grieving",
+      "original_label": "Grief and grieving",
+      "active_count": 143,
       "counts": [
         [
-          3,
-          5,
-          3,
-          5,
-          8
+          1,
+          1,
+          0,
+          0,
+          0
         ],
         [
-          9,
-          13,
-          29,
-          8,
-          9
+          0,
+          1,
+          0,
+          2,
+          0
         ],
         [
-          20,
-          27,
-          21,
-          10,
-          7
-        ],
-        [
-          9,
-          14,
-          7,
-          20,
-          7
-        ],
-        [
-          12,
-          22,
-          34,
-          17,
-          23
-        ],
-        [
-          13,
           4,
-          10,
-          10,
-          9
+          3,
+          1,
+          1,
+          0
         ],
         [
-          36,
-          24,
-          13,
-          39,
-          10
-        ],
-        [
-          9,
+          0,
+          0,
           2,
           3,
-          8,
-          10
+          0
         ],
         [
-          9,
+          0,
+          1,
           2,
-          2,
-          8,
-          19
+          0,
+          0
         ],
         [
-          7,
-          3,
-          13,
-          3,
-          7
+          0,
+          0,
+          0,
+          0,
+          1
         ],
         [
-          20,
-          18,
-          41,
-          21,
-          12
-        ],
-        [
-          23,
-          20,
-          20,
-          10,
-          21
-        ],
-        [
-          2,
-          8,
-          15,
-          11,
-          12
-        ],
-        [
-          7,
-          14,
-          8,
+          0,
           5,
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          3,
+          1
+        ],
+        [
+          4,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
           3
         ],
         [
-          5,
-          11,
-          6,
-          5,
-          5
-        ],
-        [
-          14,
-          12,
           1,
-          14,
-          10
-        ],
-        [
-          11,
-          21,
-          8,
-          11,
-          18
-        ],
-        [
           1,
-          6,
-          6,
-          10,
-          3
-        ],
-        [
-          17,
-          21,
-          20,
-          9,
-          11
-        ],
-        [
-          10,
-          6,
-          13,
-          16,
-          10
-        ],
-        [
-          18,
-          12,
-          18,
-          18,
-          13
-        ],
-        [
           1,
-          5,
-          14,
-          7,
-          3
+          0,
+          1
         ],
         [
-          12,
-          17,
-          8,
-          2,
-          6
-        ],
-        [
-          8,
-          7,
-          6,
-          13,
-          10
-        ],
-        [
-          11,
-          9,
-          14,
-          27,
-          26
-        ],
-        [
-          2,
-          11,
-          12,
-          7,
-          7
-        ],
-        [
-          12,
-          14,
-          15,
-          12,
-          9
-        ],
-        [
-          8,
-          5,
-          4,
-          19,
-          7
-        ],
-        [
-          8,
-          8,
-          15,
-          27,
-          18
-        ],
-        [
-          5,
-          8,
-          4,
-          15,
-          9
-        ],
-        [
-          15,
-          9,
-          13,
-          25,
-          9
-        ],
-        [
-          6,
-          6,
-          7,
-          10,
-          10
-        ],
-        [
-          13,
-          9,
-          5,
-          14,
-          14
-        ],
-        [
-          20,
+          3,
           1,
-          17,
-          14,
-          25
-        ],
-        [
-          5,
-          12,
-          13,
-          19,
-          19
-        ],
-        [
-          21,
-          17,
-          8,
-          2,
-          10
-        ],
-        [
-          8,
-          19,
-          21,
-          11,
-          12
-        ],
-        [
-          20,
-          12,
-          13,
-          15,
-          19
+          0,
+          0,
+          0
         ]
       ],
       "examples": [
         {
-          "id": "shakespeare-30-unit-0593-chunk-01",
-          "work_id": "shakespeare-30",
+          "id": "shakespeare-25-unit-0424-chunk-01",
+          "work_id": "shakespeare-25",
           "act": "III",
-          "scene": "V",
-          "speaker": "JULIET",
-          "text": "Yet let me weep for such a feeling loss.",
-          "score": 1.0
+          "scene": "II",
+          "speaker": "BENEDICK",
+          "text": "Well, everyone can master a grief but he that has it.",
+          "score": 0.9999997615814209
         },
         {
-          "id": "shakespeare-14-unit-0105-chunk-01",
-          "work_id": "shakespeare-14",
-          "act": "I",
+          "id": "shakespeare-32-unit-0172-chunk-01",
+          "work_id": "shakespeare-32",
+          "act": "II",
           "scene": "I",
-          "speaker": "KING HENRY",
-          "text": "And I with grief and sorrow to the court.",
-          "score": 0.9999998807907104
+          "speaker": "GONZALO",
+          "text": "When every grief is entertain’d that’s offer’d, Comes to the entertainer—",
+          "score": 0.9999997615814209
+        },
+        {
+          "id": "shakespeare-16-unit-0290-chunk-01",
+          "work_id": "shakespeare-16",
+          "act": "III",
+          "scene": "IV",
+          "speaker": "KING PHILIP",
+          "text": "You are as fond of grief as of your child.",
+          "score": 0.9999994039535522
         },
         {
           "id": "shakespeare-33-unit-0489-chunk-01",
@@ -1670,463 +1679,454 @@ window.uceSiteData.shakespeare = {
           "scene": "VI",
           "speaker": "FIRST FRIEND",
           "text": "I am sick of that grief too, as I understand how all things go.",
-          "score": 0.9999998807907104
+          "score": 0.9999992847442627
         },
         {
-          "id": "shakespeare-36-unit-0136-chunk-01",
-          "work_id": "shakespeare-36",
+          "id": "shakespeare-28-unit-0087-chunk-01",
+          "work_id": "shakespeare-28",
           "act": "I",
-          "scene": "V",
-          "speaker": "CLOWN",
-          "text": "Good madonna, why mourn’st thou?",
-          "score": 0.9999997615814209
+          "scene": "III",
+          "speaker": "BOLINGBROKE",
+          "text": "Joy absent, grief is present for that time.",
+          "score": 0.9999988079071045
         },
         {
-          "id": "shakespeare-17-unit-0584-chunk-01",
-          "work_id": "shakespeare-17",
+          "id": "shakespeare-34-unit-0210-chunk-01",
+          "work_id": "shakespeare-34",
+          "act": "II",
+          "scene": "III",
+          "speaker": "SATURNINUS",
+          "text": "Here, Tamora; though grieved with killing grief.",
+          "score": 0.9999978542327881
+        },
+        {
+          "id": "shakespeare-16-unit-0291-chunk-01",
+          "work_id": "shakespeare-16",
+          "act": "III",
+          "scene": "IV",
+          "speaker": "CONSTANCE",
+          "text": "Grief fills the room up of my absent child, Lies in his bed, walks up and down with me, Puts on his pretty looks, repeats his words, Remembers me of all his gracious parts, Stuffs out his vacant garments with his form; Then have I reason to be fond of grief? Fare you well. Had you such a loss as I, I could give better comfort than you do. I will not keep this form upon my head, When there is such disorder in my wit. O Lord! My boy, my Arthur, my fair son! My life, my joy, my food, my all the world! My widow-comfort, and my sorrows’ cure!",
+          "score": 0.9999921321868896
+        },
+        {
+          "id": "shakespeare-25-unit-0680-chunk-01",
+          "work_id": "shakespeare-25",
+          "act": "IV",
+          "scene": "I",
+          "speaker": "LEONATO",
+          "text": "Being that I flow in grief, The smallest twine may lead me.",
+          "score": 0.9999902248382568
+        },
+        {
+          "id": "shakespeare-20-unit-0521-chunk-01",
+          "work_id": "shakespeare-20",
           "act": "IV",
           "scene": "III",
-          "speaker": "BRUTUS",
-          "text": "O Cassius, I am sick of many griefs.",
-          "score": 0.9999996423721313
+          "speaker": "MALCOLM",
+          "text": "Be comforted: Let’s make us med’cines of our great revenge, To cure this deadly grief.",
+          "score": 0.9999772310256958
         },
         {
-          "id": "shakespeare-25-unit-0415-chunk-01",
-          "work_id": "shakespeare-25",
-          "act": "III",
-          "scene": "II",
-          "speaker": "LEONATO",
-          "text": "So say I: methinks you are sadder.",
-          "score": 0.9999996423721313
-        },
-        {
-          "id": "shakespeare-37-unit-0660-chunk-01",
-          "work_id": "shakespeare-37",
-          "act": "IV",
-          "scene": "II",
-          "speaker": "JULIA",
-          "text": "Not so; but yet so false that he grieves my very heart-strings.",
-          "score": 0.9999996423721313
-        },
-        {
-          "id": "shakespeare-02-unit-0017-chunk-01",
-          "work_id": "shakespeare-02",
+          "id": "shakespeare-28-unit-0086-chunk-01",
+          "work_id": "shakespeare-28",
           "act": "I",
-          "scene": "I",
-          "speaker": "HELENA",
-          "text": "I do affect a sorrow indeed, but I have it too.",
-          "score": 0.9999995231628418
-        },
-        {
-          "id": "shakespeare-08-unit-0118-chunk-01",
-          "work_id": "shakespeare-08",
-          "act": "I",
-          "scene": "II",
-          "speaker": "HORATIO",
-          "text": "A countenance more in sorrow than in anger.",
-          "score": 0.9999995231628418
-        },
-        {
-          "id": "shakespeare-30-unit-0595-chunk-01",
-          "work_id": "shakespeare-30",
-          "act": "III",
-          "scene": "V",
-          "speaker": "JULIET",
-          "text": "Feeling so the loss, I cannot choose but ever weep the friend.",
-          "score": 0.9999995231628418
+          "scene": "III",
+          "speaker": "GAUNT",
+          "text": "Thy grief is but thy absence for a time.",
+          "score": 0.9999750852584839
         }
       ]
     },
     {
-      "concept_id": 73873,
-      "label": "Insults and pejorative language",
-      "original_label": "Insults and pejorative language",
-      "active_count": 1654,
+      "concept_id": 1872,
+      "label": "Anger and angry emotions",
+      "original_label": "Anger and angry emotions",
+      "active_count": 719,
       "counts": [
         [
-          11,
-          9,
-          7,
-          10,
-          15
-        ],
-        [
+          4,
           7,
           6,
-          15,
-          18,
-          7
-        ],
-        [
-          15,
           5,
-          1,
-          7,
-          7
+          8
         ],
         [
-          9,
+          3,
+          2,
           13,
-          10,
-          5,
+          6,
           5
         ],
         [
-          6,
-          6,
-          2,
           10,
-          9
+          2,
+          0,
+          2,
+          3
         ],
         [
-          12,
-          10,
-          14,
+          8,
+          5,
+          7,
+          2,
+          3
+        ],
+        [
+          3,
+          7,
+          1,
+          6,
+          6
+        ],
+        [
+          3,
+          4,
+          5,
+          4,
+          2
+        ],
+        [
+          17,
+          7,
+          3,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3,
           15,
           8
         ],
         [
-          22,
-          4,
-          11,
-          6,
-          2
-        ],
-        [
           1,
-          5,
-          4,
-          15,
+          0,
+          0,
+          1,
           6
         ],
         [
-          5,
           3,
+          2,
+          6,
+          1,
+          0
+        ],
+        [
+          4,
           5,
-          12,
-          34
+          5,
+          1,
+          3
+        ],
+        [
+          7,
+          3,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          8,
+          7,
+          3
+        ],
+        [
+          1,
+          0,
+          1,
+          4,
+          1
+        ],
+        [
+          7,
+          8,
+          3,
+          0,
+          3
+        ],
+        [
+          2,
+          7,
+          1,
+          3,
+          4
+        ],
+        [
+          6,
+          6,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          7,
+          1
         ],
         [
           3,
           1,
-          11,
+          4,
           3,
-          2
+          0
         ],
         [
-          6,
-          8,
-          7,
+          3,
+          2,
+          4,
           6,
           0
         ],
         [
-          5,
-          5,
           3,
-          4,
-          8
-        ],
-        [
-          4,
           5,
-          9,
-          2,
-          1
-        ],
-        [
-          5,
-          4,
-          8,
           6,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          4,
+          4,
           1
         ],
         [
-          11,
-          26,
-          10,
-          7,
-          3
-        ],
-        [
-          2,
-          34,
-          3,
-          5,
-          12
-        ],
-        [
-          3,
-          16,
-          14,
-          11,
-          10
-        ],
-        [
-          2,
-          9,
-          13,
-          13,
-          9
-        ],
-        [
-          17,
-          8,
-          16,
-          7,
-          3
-        ],
-        [
           4,
-          2,
-          9,
-          15,
-          4
-        ],
-        [
-          4,
-          10,
-          13,
-          3,
-          8
-        ],
-        [
-          9,
-          16,
-          13,
-          15,
-          8
-        ],
-        [
-          24,
-          16,
-          22,
+          6,
           12,
-          9
-        ],
-        [
-          10,
-          16,
-          7,
-          8,
-          21
-        ],
-        [
-          7,
-          14,
-          10,
-          21,
-          22
-        ],
-        [
-          2,
-          17,
-          4,
-          3,
-          20
-        ],
-        [
-          5,
-          13,
-          8,
-          10,
-          8
-        ],
-        [
-          13,
-          9,
-          9,
-          17,
-          2
-        ],
-        [
-          20,
-          17,
-          18,
-          11,
-          4
-        ],
-        [
-          1,
-          3,
-          2,
-          9,
-          3
-        ],
-        [
-          7,
-          8,
-          12,
-          5,
-          3
-        ],
-        [
-          13,
-          16,
-          18,
-          16,
-          8
-        ],
-        [
-          2,
-          7,
-          1,
-          12,
-          4
-        ],
-        [
-          8,
-          13,
-          9,
-          5,
+          6,
           6
         ],
         [
+          6,
+          4,
+          0,
+          1,
+          8
+        ],
+        [
+          1,
+          6,
+          4,
           5,
-          11,
+          5
+        ],
+        [
+          0,
+          3,
+          3,
           2,
+          3
+        ],
+        [
+          1,
+          4,
+          1,
+          0,
+          4
+        ],
+        [
+          4,
+          0,
+          10,
+          1,
+          2
+        ],
+        [
+          6,
           8,
+          13,
+          4,
           1
         ],
         [
-          10,
+          1,
+          3,
+          3,
+          4,
+          4
+        ],
+        [
+          4,
           6,
+          3,
           6,
-          5,
+          1
+        ],
+        [
+          3,
+          4,
+          9,
+          4,
+          7
+        ],
+        [
+          3,
+          2,
+          1,
+          1,
           1
         ],
         [
           4,
-          12,
           8,
+          7,
           2,
-          7
+          5
         ],
         [
           0,
-          9,
-          9,
+          4,
+          3,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          1,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          5,
+          2,
+          2
+        ],
+        [
+          1,
+          4,
+          7,
           3,
           2
         ]
       ],
       "examples": [
         {
-          "id": "shakespeare-06-unit-0482-chunk-01",
-          "work_id": "shakespeare-06",
-          "act": "III",
-          "scene": "I",
-          "speaker": "BRUTUS",
-          "text": "The people are incensed against him.",
-          "score": 0.9999781847000122
-        },
-        {
-          "id": "shakespeare-10-unit-0381-chunk-01",
-          "work_id": "shakespeare-10",
-          "act": "II",
-          "scene": "IV",
-          "speaker": "DOLL",
-          "text": "How? You fat fool, I scorn you.",
-          "score": 0.9999754428863525
-        },
-        {
-          "id": "shakespeare-09-unit-0551-chunk-01",
-          "work_id": "shakespeare-09",
-          "act": "III",
+          "id": "shakespeare-04-unit-0170-chunk-01",
+          "work_id": "shakespeare-04",
+          "act": "I",
           "scene": "III",
-          "speaker": "PRINCE",
-          "text": "Thou say’st true, hostess, and he slanders thee most grossly.",
-          "score": 0.9999734163284302
+          "speaker": "CELIA",
+          "text": "With his eyes full of anger.",
+          "score": 1.0
         },
         {
-          "id": "shakespeare-26-unit-0722-chunk-01",
+          "id": "shakespeare-17-unit-0583-chunk-01",
+          "work_id": "shakespeare-17",
+          "act": "IV",
+          "scene": "III",
+          "speaker": "CASSIUS",
+          "text": "I did not think you could have been so angry.",
+          "score": 1.0
+        },
+        {
+          "id": "shakespeare-26-unit-0759-chunk-01",
           "work_id": "shakespeare-26",
           "act": "IV",
           "scene": "I",
-          "speaker": "IAGO",
-          "text": "She’s the worse for all this.",
-          "score": 0.9999388456344604
+          "speaker": "OTHELLO",
+          "text": "I am glad to see you mad.",
+          "score": 1.0
         },
         {
-          "id": "shakespeare-21-unit-0435-chunk-01",
-          "work_id": "shakespeare-21",
-          "act": "III",
-          "scene": "I",
-          "speaker": "ISABELLA",
-          "text": "And shamed life a hateful.",
-          "score": 0.9999383687973022
-        },
-        {
-          "id": "shakespeare-37-unit-0822-chunk-01",
-          "work_id": "shakespeare-37",
-          "act": "V",
-          "scene": "IV",
-          "speaker": "VALENTINE",
-          "text": "Ruffian, let go that rude uncivil touch, Thou friend of an ill fashion!",
-          "score": 0.9999021291732788
-        },
-        {
-          "id": "shakespeare-36-unit-0844-chunk-01",
-          "work_id": "shakespeare-36",
-          "act": "V",
-          "scene": "I",
-          "speaker": "OLIVIA",
-          "text": "Ah me, detested! how am I beguil’d!",
-          "score": 0.9998973608016968
-        },
-        {
-          "id": "shakespeare-33-unit-0181-chunk-01",
-          "work_id": "shakespeare-33",
+          "id": "shakespeare-35-unit-0045-chunk-01",
+          "work_id": "shakespeare-35",
           "act": "I",
           "scene": "II",
-          "speaker": "APEMANTUS",
-          "text": "Ho, ho! I laugh to think that babe a bastard.",
-          "score": 0.9998924732208252
+          "speaker": "CRESSIDA",
+          "text": "What was his cause of anger?",
+          "score": 1.0
         },
         {
-          "id": "shakespeare-25-unit-0764-chunk-01",
-          "work_id": "shakespeare-25",
-          "act": "IV",
+          "id": "shakespeare-35-unit-0068-chunk-01",
+          "work_id": "shakespeare-35",
+          "act": "I",
           "scene": "II",
-          "speaker": "CONRADE",
-          "text": "Away! you are an ass; you are an ass.",
-          "score": 0.9998888969421387
+          "speaker": "CRESSIDA",
+          "text": "What, is he angry too?",
+          "score": 1.0
         },
         {
-          "id": "shakespeare-18-unit-0628-chunk-01",
-          "work_id": "shakespeare-18",
+          "id": "shakespeare-15-unit-0429-chunk-01",
+          "work_id": "shakespeare-15",
           "act": "III",
-          "scene": "VII",
-          "speaker": "REGAN",
-          "text": "Hard, hard. O filthy traitor!",
-          "score": 0.9998795986175537
+          "scene": "II",
+          "speaker": "WOLSEY",
+          "text": "What should this mean? What sudden anger’s this? How have I reaped it? He parted frowning from me, as if ruin Leaped from his eyes. So looks the chafed lion Upon the daring huntsman that has galled him, Then makes him nothing. I must read this paper— I fear, the story of his anger. ’Tis so. This paper has undone me. ’Tis th’ account Of all that world of wealth I have drawn together For mine own ends—indeed, to gain the popedom And fee my friends in Rome. O negligence, Fit for a fool to fall by! What cross devil Made me put this main secret in the packet I sent the King? Is there no way to cure this?",
+          "score": 0.9999998807907104
+        },
+        {
+          "id": "shakespeare-18-unit-0476-chunk-01",
+          "work_id": "shakespeare-18",
+          "act": "II",
+          "scene": "IV",
+          "speaker": "GLOUCESTER",
+          "text": "The King is in high rage.",
+          "score": 0.9999998807907104
+        },
+        {
+          "id": "shakespeare-18-unit-0354-chunk-01",
+          "work_id": "shakespeare-18",
+          "act": "II",
+          "scene": "II",
+          "speaker": "KENT",
+          "text": "Yes, sir; but anger hath a privilege.",
+          "score": 0.9999997615814209
+        },
+        {
+          "id": "shakespeare-31-unit-0462-chunk-01",
+          "work_id": "shakespeare-31",
+          "act": "III",
+          "scene": "II",
+          "speaker": "KATHERINA",
+          "text": "I will be angry: what hast thou to do? Father, be quiet; he shall stay my leisure.",
+          "score": 0.9999997615814209
+        },
+        {
+          "id": "shakespeare-05-unit-0220-chunk-01",
+          "work_id": "shakespeare-05",
+          "act": "III",
+          "scene": "II",
+          "speaker": "LUCIANA",
+          "text": "What, are you mad, that you do reason so?",
+          "score": 0.9999996423721313
         }
       ]
     },
     {
-      "concept_id": 41401,
+      "concept_id": 37508,
       "label": "King and royalty",
       "original_label": "King and royalty",
-      "active_count": 2253,
+      "active_count": 2231,
       "counts": [
         [
           1,
           2,
           0,
           1,
-          1
+          0
         ],
         [
           53,
           28,
-          30,
+          29,
           29,
           19
         ],
         [
           64,
           28,
-          65,
+          64,
           54,
           21
         ],
@@ -2148,14 +2148,14 @@ window.uceSiteData.shakespeare = {
           18,
           8,
           19,
-          13,
+          12,
           39
         ],
         [
           46,
           32,
-          42,
-          51,
+          40,
+          50,
           8
         ],
         [
@@ -2169,7 +2169,7 @@ window.uceSiteData.shakespeare = {
           2,
           8,
           1,
-          11,
+          10,
           23
         ],
         [
@@ -2188,14 +2188,14 @@ window.uceSiteData.shakespeare = {
         ],
         [
           16,
+          29,
           30,
-          31,
           15,
-          23
+          22
         ],
         [
           8,
-          21,
+          20,
           18,
           15,
           19
@@ -2212,7 +2212,7 @@ window.uceSiteData.shakespeare = {
           16,
           6,
           18,
-          22
+          21
         ],
         [
           16,
@@ -2223,7 +2223,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           7,
-          7,
+          6,
           9,
           9,
           8
@@ -2265,7 +2265,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           0,
-          4,
+          3,
           3,
           1,
           2
@@ -2292,7 +2292,7 @@ window.uceSiteData.shakespeare = {
           6
         ],
         [
-          11,
+          10,
           14,
           5,
           12,
@@ -2308,7 +2308,7 @@ window.uceSiteData.shakespeare = {
         [
           24,
           13,
-          13,
+          12,
           19,
           8
         ],
@@ -2320,11 +2320,11 @@ window.uceSiteData.shakespeare = {
           5
         ],
         [
-          11,
+          10,
           7,
           13,
           8,
-          19
+          18
         ],
         [
           2,
@@ -2334,7 +2334,7 @@ window.uceSiteData.shakespeare = {
           2
         ],
         [
-          8,
+          7,
           23,
           6,
           3,
@@ -2350,9 +2350,9 @@ window.uceSiteData.shakespeare = {
         [
           16,
           19,
-          12,
+          11,
           25,
-          28
+          27
         ],
         [
           13,
@@ -2470,10 +2470,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 17586,
+      "concept_id": 9,
       "label": "Military and armed forces",
       "original_label": "Military and armed forces",
-      "active_count": 1183,
+      "active_count": 1162,
       "counts": [
         [
           0,
@@ -2484,9 +2484,9 @@ window.uceSiteData.shakespeare = {
         ],
         [
           4,
-          5,
+          4,
           6,
-          21,
+          20,
           9
         ],
         [
@@ -2499,7 +2499,7 @@ window.uceSiteData.shakespeare = {
         [
           0,
           3,
-          2,
+          1,
           4,
           4
         ],
@@ -2513,8 +2513,8 @@ window.uceSiteData.shakespeare = {
         [
           26,
           14,
-          16,
-          23,
+          15,
+          22,
           9
         ],
         [
@@ -2553,7 +2553,7 @@ window.uceSiteData.shakespeare = {
           0
         ],
         [
-          14,
+          13,
           7,
           4,
           2,
@@ -2561,8 +2561,8 @@ window.uceSiteData.shakespeare = {
         ],
         [
           6,
-          14,
-          6,
+          12,
+          5,
           1,
           8
         ],
@@ -2584,7 +2584,7 @@ window.uceSiteData.shakespeare = {
           6,
           12,
           10,
-          18,
+          17,
           4
         ],
         [
@@ -2612,11 +2612,11 @@ window.uceSiteData.shakespeare = {
           2,
           1,
           2,
-          17,
+          16,
           15
         ],
         [
-          11,
+          10,
           2,
           1,
           4,
@@ -2645,7 +2645,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           14,
-          28,
+          27,
           11,
           1,
           6
@@ -2660,8 +2660,8 @@ window.uceSiteData.shakespeare = {
         [
           7,
           8,
-          17,
-          28,
+          16,
+          27,
           0
         ],
         [
@@ -2673,9 +2673,9 @@ window.uceSiteData.shakespeare = {
         ],
         [
           1,
-          5,
+          4,
           2,
-          12,
+          11,
           9
         ],
         [
@@ -2693,9 +2693,9 @@ window.uceSiteData.shakespeare = {
           4
         ],
         [
-          37,
+          36,
           8,
-          13,
+          12,
           21,
           17
         ],
@@ -2714,7 +2714,7 @@ window.uceSiteData.shakespeare = {
           11
         ],
         [
-          3,
+          2,
           0,
           0,
           0,
@@ -2732,7 +2732,7 @@ window.uceSiteData.shakespeare = {
           0,
           1,
           1,
-          4
+          3
         ],
         [
           13,
@@ -2836,10 +2836,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 68240,
+      "concept_id": 37,
       "label": "Death / dying",
       "original_label": "Death / dying",
-      "active_count": 1431,
+      "active_count": 1422,
       "counts": [
         [
           2,
@@ -2860,7 +2860,7 @@ window.uceSiteData.shakespeare = {
           23,
           3,
           3,
-          14
+          13
         ],
         [
           1,
@@ -2874,13 +2874,13 @@ window.uceSiteData.shakespeare = {
           10,
           14,
           1,
-          8
+          7
         ],
         [
           9,
           10,
           8,
-          24,
+          22,
           6
         ],
         [
@@ -2913,7 +2913,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           3,
-          5,
+          4,
           31,
           15,
           18
@@ -2964,14 +2964,14 @@ window.uceSiteData.shakespeare = {
           4,
           8,
           5,
-          21,
+          20,
           0
         ],
         [
           5,
           4,
           7,
-          4,
+          3,
           2
         ],
         [
@@ -3020,7 +3020,7 @@ window.uceSiteData.shakespeare = {
           1,
           21,
           18,
-          12,
+          11,
           10
         ],
         [
@@ -3073,7 +3073,7 @@ window.uceSiteData.shakespeare = {
           10
         ],
         [
-          10,
+          9,
           0,
           11,
           18,
@@ -3202,10 +3202,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 14929,
+      "concept_id": 8,
       "label": "Religious topics and institutions",
       "original_label": "Religious topics and institutions",
-      "active_count": 3481,
+      "active_count": 3429,
       "counts": [
         [
           13,
@@ -3215,9 +3215,9 @@ window.uceSiteData.shakespeare = {
           18
         ],
         [
-          23,
-          44,
-          28,
+          21,
+          43,
+          26,
           25,
           16
         ],
@@ -3238,14 +3238,14 @@ window.uceSiteData.shakespeare = {
         [
           14,
           9,
-          12,
+          11,
           24,
-          20
+          19
         ],
         [
           24,
           9,
-          25,
+          24,
           15,
           22
         ],
@@ -3264,46 +3264,46 @@ window.uceSiteData.shakespeare = {
           26
         ],
         [
-          18,
+          17,
           12,
           2,
-          27,
+          25,
           31
         ],
         [
           7,
           4,
-          10,
+          9,
           4,
           3
         ],
         [
-          25,
+          24,
           25,
           21,
-          19,
+          18,
           13
         ],
         [
           13,
-          15,
+          14,
           16,
           21,
-          24
+          23
         ],
         [
           6,
-          19,
-          27,
+          18,
+          26,
           11,
           15
         ],
         [
           17,
           36,
-          23,
+          22,
           32,
-          10
+          8
         ],
         [
           16,
@@ -3316,13 +3316,13 @@ window.uceSiteData.shakespeare = {
           12,
           32,
           17,
-          37,
+          36,
           23
         ],
         [
-          33,
-          44,
-          24,
+          30,
+          41,
+          23,
           22,
           25
         ],
@@ -3330,7 +3330,7 @@ window.uceSiteData.shakespeare = {
           15,
           13,
           8,
-          40,
+          39,
           15
         ],
         [
@@ -3341,22 +3341,22 @@ window.uceSiteData.shakespeare = {
           16
         ],
         [
-          12,
-          9,
+          11,
+          7,
           10,
           12,
           3
         ],
         [
-          45,
-          42,
+          44,
+          40,
           34,
-          23,
+          22,
           26
         ],
         [
           25,
-          19,
+          18,
           23,
           17,
           7
@@ -3373,7 +3373,7 @@ window.uceSiteData.shakespeare = {
           11,
           19,
           10,
-          22
+          21
         ],
         [
           11,
@@ -3393,20 +3393,20 @@ window.uceSiteData.shakespeare = {
           13,
           37,
           15,
-          23,
+          22,
           19
         ],
         [
           29,
           8,
-          25,
+          24,
           8,
           10
         ],
         [
           26,
           17,
-          13,
+          12,
           13,
           14
         ],
@@ -3420,21 +3420,21 @@ window.uceSiteData.shakespeare = {
         [
           7,
           16,
-          14,
+          13,
           5,
-          9
+          7
         ],
         [
           6,
-          29,
+          28,
           22,
           15,
           15
         ],
         [
-          12,
           11,
-          7,
+          11,
+          6,
           19,
           18
         ],
@@ -3450,7 +3450,7 @@ window.uceSiteData.shakespeare = {
           13,
           8,
           28,
-          17
+          16
         ],
         [
           18,
@@ -3460,15 +3460,15 @@ window.uceSiteData.shakespeare = {
           8
         ],
         [
-          33,
+          32,
           44,
           42,
           15,
           48
         ],
         [
-          16,
-          13,
+          15,
+          12,
           12,
           4,
           11
@@ -3568,17 +3568,17 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 76547,
+      "concept_id": 3,
       "label": "Sea and maritime-related content",
       "original_label": "Sea and maritime-related content",
-      "active_count": 453,
+      "active_count": 449,
       "counts": [
         [
           2,
           3,
           0,
           0,
-          1
+          0
         ],
         [
           1,
@@ -3801,8 +3801,8 @@ window.uceSiteData.shakespeare = {
           6,
           12,
           17,
-          10,
-          14
+          9,
+          13
         ],
         [
           4,
@@ -3815,7 +3815,7 @@ window.uceSiteData.shakespeare = {
           1,
           0,
           5,
-          7,
+          6,
           1
         ],
         [
@@ -3934,10 +3934,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 20783,
+      "concept_id": 2,
       "label": "Music and music-related content",
       "original_label": "Music and music-related content",
-      "active_count": 761,
+      "active_count": 752,
       "counts": [
         [
           9,
@@ -4018,7 +4018,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           2,
-          1,
+          0,
           3,
           0,
           3
@@ -4026,7 +4026,7 @@ window.uceSiteData.shakespeare = {
         [
           0,
           3,
-          2,
+          1,
           0,
           2
         ],
@@ -4067,8 +4067,8 @@ window.uceSiteData.shakespeare = {
         ],
         [
           3,
-          12,
-          4,
+          11,
+          3,
           2,
           8
         ],
@@ -4094,8 +4094,8 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          6,
-          12,
+          5,
+          11,
           3,
           2,
           4
@@ -4146,7 +4146,7 @@ window.uceSiteData.shakespeare = {
           1,
           2,
           0,
-          6,
+          5,
           3
         ],
         [
@@ -4173,7 +4173,7 @@ window.uceSiteData.shakespeare = {
         [
           2,
           3,
-          3,
+          2,
           5,
           7
         ],
@@ -4182,7 +4182,7 @@ window.uceSiteData.shakespeare = {
           3,
           1,
           24,
-          4
+          3
         ],
         [
           5,
@@ -4300,10 +4300,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 28059,
+      "concept_id": 42,
       "label": "Money and monetary matters",
       "original_label": "Money and monetary matters",
-      "active_count": 387,
+      "active_count": 382,
       "counts": [
         [
           1,
@@ -4366,7 +4366,7 @@ window.uceSiteData.shakespeare = {
           3,
           5,
           0,
-          3
+          2
         ],
         [
           0,
@@ -4376,7 +4376,7 @@ window.uceSiteData.shakespeare = {
           0
         ],
         [
-          2,
+          1,
           1,
           0,
           1,
@@ -4495,14 +4495,14 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          7,
+          6,
           8,
           18,
           6,
           1
         ],
         [
-          3,
+          2,
           1,
           0,
           0,
@@ -4539,7 +4539,7 @@ window.uceSiteData.shakespeare = {
         [
           2,
           3,
-          5,
+          4,
           1,
           3
         ],
@@ -4666,10 +4666,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 26069,
+      "concept_id": 43,
       "label": "Law and the legal system",
       "original_label": "Law and the legal system",
-      "active_count": 353,
+      "active_count": 345,
       "counts": [
         [
           0,
@@ -4708,7 +4708,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           2,
-          3,
+          2,
           1,
           0,
           3
@@ -4841,7 +4841,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           2,
-          1,
+          0,
           1,
           3,
           2
@@ -4875,7 +4875,7 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          1,
+          0,
           0,
           2,
           0,
@@ -4899,12 +4899,12 @@ window.uceSiteData.shakespeare = {
           1,
           1,
           0,
-          1,
+          0,
           0
         ],
         [
           2,
-          5,
+          4,
           3,
           1,
           1
@@ -4928,11 +4928,11 @@ window.uceSiteData.shakespeare = {
           8,
           6,
           0,
-          3
+          2
         ],
         [
-          1,
-          3,
+          0,
+          2,
           0,
           0,
           0
@@ -5032,10 +5032,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 32806,
+      "concept_id": 367,
       "label": "Sleep and sleeping",
       "original_label": "Sleep and sleeping",
-      "active_count": 524,
+      "active_count": 519,
       "counts": [
         [
           0,
@@ -5080,7 +5080,7 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          9,
+          8,
           1,
           4,
           5,
@@ -5143,8 +5143,8 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          5,
           4,
+          3,
           3,
           4,
           1
@@ -5187,7 +5187,7 @@ window.uceSiteData.shakespeare = {
         [
           1,
           1,
-          1,
+          0,
           1,
           3
         ],
@@ -5241,7 +5241,7 @@ window.uceSiteData.shakespeare = {
           1
         ],
         [
-          2,
+          1,
           9,
           5,
           0,
@@ -5398,10 +5398,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 54589,
+      "concept_id": 1382,
       "label": "Madness / craziness / insanity",
       "original_label": "Madness / craziness / insanity",
-      "active_count": 395,
+      "active_count": 387,
       "counts": [
         [
           1,
@@ -5436,7 +5436,7 @@ window.uceSiteData.shakespeare = {
           0,
           0,
           2,
-          3
+          2
         ],
         [
           1,
@@ -5463,8 +5463,8 @@ window.uceSiteData.shakespeare = {
           0,
           3,
           1,
-          5,
-          7
+          4,
+          6
         ],
         [
           2,
@@ -5485,7 +5485,7 @@ window.uceSiteData.shakespeare = {
           1,
           0,
           1,
-          5
+          4
         ],
         [
           2,
@@ -5573,7 +5573,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           0,
-          4,
+          3,
           2,
           3,
           3
@@ -5625,7 +5625,7 @@ window.uceSiteData.shakespeare = {
           0,
           2,
           0,
-          1
+          0
         ],
         [
           0,
@@ -5636,7 +5636,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           2,
-          5,
+          4,
           2,
           1,
           0
@@ -5644,7 +5644,7 @@ window.uceSiteData.shakespeare = {
         [
           1,
           0,
-          2,
+          1,
           3,
           3
         ],
@@ -5764,10 +5764,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 32628,
+      "concept_id": 376,
       "label": "Fakeness, counterfeits, and deception",
       "original_label": "Fakeness, counterfeits, and deception",
-      "active_count": 291,
+      "active_count": 285,
       "counts": [
         [
           0,
@@ -5884,7 +5884,7 @@ window.uceSiteData.shakespeare = {
         [
           1,
           5,
-          3,
+          2,
           2,
           5
         ],
@@ -5918,7 +5918,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           3,
-          1,
+          0,
           4,
           3,
           0
@@ -5941,7 +5941,7 @@ window.uceSiteData.shakespeare = {
           0,
           1,
           5,
-          7,
+          6,
           7
         ],
         [
@@ -6011,13 +6011,13 @@ window.uceSiteData.shakespeare = {
           0,
           1,
           1,
-          8,
+          7,
           5
         ],
         [
-          1,
+          0,
           3,
-          5,
+          4,
           0,
           1
         ],
@@ -6130,10 +6130,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 9344,
+      "concept_id": 3027,
       "label": "Oaths and swearing",
       "original_label": "Oaths and swearing",
-      "active_count": 824,
+      "active_count": 807,
       "counts": [
         [
           2,
@@ -6151,7 +6151,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           13,
-          9,
+          8,
           9,
           4,
           6
@@ -6166,8 +6166,8 @@ window.uceSiteData.shakespeare = {
         [
           6,
           2,
-          4,
           3,
+          2,
           4
         ],
         [
@@ -6178,7 +6178,7 @@ window.uceSiteData.shakespeare = {
           5
         ],
         [
-          7,
+          5,
           5,
           6,
           7,
@@ -6189,7 +6189,7 @@ window.uceSiteData.shakespeare = {
           0,
           0,
           3,
-          6
+          5
         ],
         [
           11,
@@ -6206,7 +6206,7 @@ window.uceSiteData.shakespeare = {
           0
         ],
         [
-          6,
+          5,
           7,
           1,
           1,
@@ -6214,9 +6214,9 @@ window.uceSiteData.shakespeare = {
         ],
         [
           16,
+          2,
+          4,
           3,
-          4,
-          4,
           7
         ],
         [
@@ -6231,7 +6231,7 @@ window.uceSiteData.shakespeare = {
           7,
           6,
           9,
-          9
+          8
         ],
         [
           4,
@@ -6242,7 +6242,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           1,
-          3,
+          2,
           0,
           3,
           8
@@ -6308,7 +6308,7 @@ window.uceSiteData.shakespeare = {
           1,
           5,
           1,
-          4
+          3
         ],
         [
           3,
@@ -6329,10 +6329,10 @@ window.uceSiteData.shakespeare = {
           1,
           2,
           1,
-          3
+          2
         ],
         [
-          9,
+          8,
           3,
           7,
           2,
@@ -6354,7 +6354,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           5,
-          7,
+          6,
           5,
           3,
           3
@@ -6388,9 +6388,9 @@ window.uceSiteData.shakespeare = {
           2
         ],
         [
-          5,
+          4,
           6,
-          2,
+          1,
           1,
           4
         ],
@@ -6496,10 +6496,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 2562,
+      "concept_id": 326,
       "label": "Magic, witchcraft, and occult or supernatural traditions",
       "original_label": "Magic, witchcraft, and occult or supernatural traditions",
-      "active_count": 109,
+      "active_count": 108,
       "counts": [
         [
           0,
@@ -6652,7 +6652,7 @@ window.uceSiteData.shakespeare = {
           0,
           1,
           0,
-          7,
+          6,
           3
         ],
         [
@@ -6862,10 +6862,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 40207,
+      "concept_id": 1629,
       "label": "Revenge/vengeance vocabulary across languages",
       "original_label": "Revenge/vengeance vocabulary across languages",
-      "active_count": 453,
+      "active_count": 445,
       "counts": [
         [
           0,
@@ -6883,7 +6883,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           15,
-          9,
+          8,
           3,
           2,
           2
@@ -6912,7 +6912,7 @@ window.uceSiteData.shakespeare = {
         [
           17,
           3,
-          3,
+          2,
           8,
           2
         ],
@@ -6946,7 +6946,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           6,
-          2,
+          1,
           0,
           2,
           4
@@ -6994,7 +6994,7 @@ window.uceSiteData.shakespeare = {
           2
         ],
         [
-          5,
+          4,
           2,
           1,
           1,
@@ -7004,7 +7004,7 @@ window.uceSiteData.shakespeare = {
           0,
           0,
           3,
-          3,
+          2,
           3
         ],
         [
@@ -7045,7 +7045,7 @@ window.uceSiteData.shakespeare = {
         [
           1,
           4,
-          3,
+          2,
           2,
           4
         ],
@@ -7088,7 +7088,7 @@ window.uceSiteData.shakespeare = {
           3,
           2,
           6,
-          3,
+          2,
           6
         ],
         [
@@ -7121,7 +7121,7 @@ window.uceSiteData.shakespeare = {
         ],
         [
           0,
-          2,
+          1,
           2,
           0,
           0
@@ -7228,10 +7228,10 @@ window.uceSiteData.shakespeare = {
       ]
     },
     {
-      "concept_id": 63698,
+      "concept_id": 6979,
       "label": "Forgiveness and forgiving",
       "original_label": "Forgiveness and forgiving",
-      "active_count": 221,
+      "active_count": 217,
       "counts": [
         [
           0,
@@ -7279,7 +7279,7 @@ window.uceSiteData.shakespeare = {
           9,
           1,
           2,
-          2,
+          1,
           0
         ],
         [
@@ -7325,7 +7325,7 @@ window.uceSiteData.shakespeare = {
           0
         ],
         [
-          1,
+          0,
           0,
           0,
           4,
@@ -7342,7 +7342,7 @@ window.uceSiteData.shakespeare = {
           0,
           1,
           0,
-          2,
+          1,
           1
         ],
         [
@@ -7412,7 +7412,7 @@ window.uceSiteData.shakespeare = {
           1,
           8,
           3,
-          5,
+          4,
           6
         ],
         [

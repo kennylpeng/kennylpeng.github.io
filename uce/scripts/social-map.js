@@ -171,7 +171,8 @@ function initializeSocialMap(data) {
     camera = target = { ...view };
     renderCamera();
   }
-  new ResizeObserver(fitView).observe(stage);
+  // fitView can change the map's minimum height. Apply it outside the observer callback.
+  new ResizeObserver(() => requestAnimationFrame(fitView)).observe(stage);
   fitView();
   select(items[0]);
 }

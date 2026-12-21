@@ -2,7 +2,7 @@
 window.uceSiteData = window.uceSiteData || {};
 window.uceSiteData.interviews = {
   "dataset": "Anthropic Interviewer — Your Thoughts on AI",
-  "model": "Llama-UCE-Nemotron",
+  "model": "llama-nemotron-uce",
   "question": {
     "key": "change",
     "prompt": "Given what you've seen, is there anything about how the world works — work, school, healthcare, government — that you'd like AI to help change?"
@@ -662,5 +662,6 @@ window.uceSiteData.interviews = {
         }
       ]
     }
-  ]
+  ],
+  "model_revision": "b45a1b83e616590d2da2887d49651ac3e44e0e6e"
 };

@@ -37,7 +37,7 @@
   .concept-option { display: block; width: 100%; padding: .4rem .45rem; border: 0; border-radius: .2rem; background: #fff; color: #0000ee; font: 400 16px/1.45 Arial, sans-serif; text-align: left; cursor: pointer; }
   .concept-option:is(:hover, :focus-visible, [aria-selected="true"]) { background: #eaf2fb; }
   .concept-factor { flex-shrink: 0; font-size: 12px; font-weight: 400; }
-  .concept-meta { max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 540px) { .concept-meta { font-size: 10px; } }
   .concept-dropdown [data-party="Democrat"] .concept-factor { color: #1d4ed8; }
   .concept-dropdown [data-party="Republican"] .concept-factor { color: #b91c1c; }
   .concept-group-label { padding: .5rem .45rem .25rem; font: 600 12px/1.4 Arial, sans-serif; color: #6b7280; }
@@ -92,13 +92,13 @@
 <p class="authors">Kenny Peng, Jon Kleinberg, Nikhil Garg</p>
 <p class="author-links"><a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">Hugging Face</a> · <a href="https://colab.research.google.com/drive/1AN_Yv3Sgm2z0YoaiyvNHffnIOtgDeLUr?authuser=1#scrollTo=ad9620f3" target="_blank" rel="noopener noreferrer">Colab</a> · <a href="https://github.com/kennylpeng/ConceptExplorer/tree/main" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 
-<p>We introduce a new type of foundation model: Univeral Concept Encoders (UCEs).</p>
+<p>We introduce a new type of foundation model called Universal Concept Encoders (UCEs).</p>
 
 <p>UCEs efficiently convert your large unstructured datasets into rich structured datasets, enabling exploration and analysis.</p>
 
-<p>UCEs are simple but powerful. They annotate inputs with 60,000+ general-purpose concepts designed to be rich enough to cover almost any setting.</p>
+<p>UCEs are simple but powerful. They annotate inputs with 60,000+ general-purpose concepts designed to be rich enough to cover almost any setting. Specifically, UCEs encode inputs into sparse vectors where each dimension is associated with a concept label.</p>
 
-<p>UCEs are efficient. They can run on your laptop, and are more than 10,000 times more token efficient than language models and decision models on the same task.</p>
+<p>UCEs are efficient. The lightweight uce-gemma runs on a laptop. UCEs are more than 10,000 times more token efficient than language models and decision models on the same task.</p>
 
 <p>See UCEs applied to different datasets below.</p>
 
@@ -122,6 +122,7 @@
 
 <h3>Browse artwork</h3>
 <p class="dataset-caption">81,444 artwork images from <a href="https://huggingface.co/datasets/huggan/wikiart#source-data" target="_blank" rel="noopener noreferrer">WikiArt</a>.</p>
+<p>These images were selected with an earlier encoder. The dropdown shows the matching concept IDs in the current Gemma and Gemini dictionaries.</p>
 
 <style>
   #artwork-concepts { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
@@ -154,7 +155,7 @@
 <p class="dataset-caption">4,000 political tweets (2021–2022) from <a href="https://huggingface.co/datasets/Jacobvs/PoliticalTweets" target="_blank" rel="noopener noreferrer">PoliticalTweets</a>.</p>
 
 
-<p>Prevalence of concepts in tweets by Democratic and Republican politicians.</p>
+<p>Each point shows how often uce-gemma detects a concept in tweets by Democratic and Republican politicians. We count scores above 0.92278 as active.</p>
 <style>
   .tweet-chart { margin-bottom: 16px; font: 400 13px/1.4 Arial, sans-serif; }
   .tweet-scatter-viewport { overflow-x: auto; }
@@ -184,7 +185,7 @@
 <h3>Quantify themes across Shakespeare</h3>
 <p class="dataset-caption">28,098 passages across 38 plays from <a href="https://www.gutenberg.org/ebooks/100" target="_blank" rel="noopener noreferrer">Project Gutenberg’s Complete Works of William Shakespeare</a>.</p>
 
-<p>Shakespeare plays where a concept is most and least prevalent.</p>
+<p>The five plays where uce-gemma detects the concept most often and the five where it detects it least often.</p>
 <label class="demo-label" for="shakespeare-concepts-choice">Concept</label>
 <div id="shakespeare-concepts" class="passive-concepts" role="group" aria-label="Shakespeare concepts"></div>
 <div class="shakespeare-prevalence">
@@ -195,7 +196,7 @@
 </div>
 
 <h3>Predict headline engagement interpretably</h3>
-<p>LASSO regression coefficients on concepts predicting engagement from headlines.</p>
+<p>LASSO regression coefficients for llama-nemotron-uce concepts that predict headline engagement.</p>
 <p class="dataset-caption">23,157 unique headlines from the <a href="https://huggingface.co/datasets/yanjo-gutenberg/headlines-pairwise-classification" target="_blank" rel="noopener noreferrer">Upworthy headline-pair dataset</a>.</p>
 
 <style>
@@ -222,7 +223,7 @@
 <h3>Visualize social media</h3>
 <p class="dataset-caption">3,998,980 English post versions from <a href="https://bsky.app/" target="_blank" rel="noopener noreferrer">Bluesky</a> (November 23, 2026 snapshot).</p>
 
-<p>UMAP from concept co-occurrence, with concepts sized by prevalence.</p>
+<p>This UMAP groups concepts that often occur together. Larger tags indicate higher prevalence. The map uses current uce-gemma IDs and the original snapshot’s scores (≥ 0.92).</p>
 <style>
   .social-map { position: relative; box-sizing: border-box; height: 560px; overflow: hidden; background: #fff; isolation: isolate; touch-action: pan-y; }
   .social-map-world { position: absolute; left: 0; top: 0; width: 1100px; height: 760px; transform-origin: 0 0; }
@@ -239,7 +240,7 @@
 
 <h2>Getting Started</h2>
 
-<p>We are releasing three UCEs: uce-gemma, uce-gemini, and llama-nemotron-uce. uce-gemma is lightweight (small enough to run easily on a laptop) and multimodal.</p>
+<p>Use uce-gemma to encode text on a laptop, uce-gemini with Gemini Embedding 2 vectors, or llama-nemotron-uce for text with an 8B backbone. Concept IDs are specific to each model, so use the dictionary that comes with your download.</p>
 
 <p><img class="resource-logo" src="images/logos/huggingface.svg" alt="" width="30" height="30">Download from Hugging Face: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>.</p>
 
@@ -279,24 +280,24 @@
       <tr><td><a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a></td><td>64,735</td><td>7.77B</td><td>No</td><td>GPU recommended, or ~32 GB RAM for the CPU backbone weights</td></tr>
     </tbody>
   </table>
-  <p class="model-comparison-note" id="model-comparison-note">Parameter counts include the text embedding models bundled with Gemma and Nemotron. For Gemini, the count covers only the local encoder because the embedding model runs via API.</p>
+  <p class="model-comparison-note" id="model-comparison-note">Gemma and Nemotron include their text embedding models. Gemini’s count covers only the local encoder. For non-text inputs, supply compatible embeddings to Gemma or Gemini.</p>
 </div>
 
 <p id="demo-load-error" role="alert" hidden></p>
-<script src="data/hero-concepts.js?v=ec86c7b5d131" defer></script>
-<script src="data/interviews.js?v=bb3dddde928d" defer></script>
-<script src="data/artwork.js?v=611f81440212" defer></script>
-<script src="data/tweets.js?v=c6fb10e5281f" defer></script>
-<script src="data/math.js?v=7a250d0c75ef" defer></script>
+<script src="data/hero-concepts.js?v=b7764856cee2" defer></script>
+<script src="data/interviews.js?v=a2eb451b2c34" defer></script>
+<script src="data/artwork.js?v=f41124715371" defer></script>
+<script src="data/tweets-main.js?v=16474bc86585" defer></script>
+<script src="data/math.js?v=b671b3ed5f8e" defer></script>
 <script src="data/headline-regression.js?v=c956ef4e5253" defer></script>
-<script src="data/headline-examples.js?v=124597fb2cc0" defer></script>
-<script src="data/social.js?v=2ecd140feff1" defer></script>
-<script src="data/shakespeare.js?v=9d67b0efb630" defer></script>
+<script src="data/headline-examples.js?v=672fdc22e943" defer></script>
+<script src="data/social.js?v=39e0dbbb5311" defer></script>
+<script src="data/shakespeare.js?v=c2f7cd44a15d" defer></script>
 <script src="scripts/shakespeare.js?v=a3d87eba263a" defer></script>
-<script src="scripts/social-map.js?v=6a25f4881301" defer></script>
+<script src="scripts/social-map.js?v=94aa156e3dd3" defer></script>
 <script src="vendor/katex/katex.min.js" defer></script>
 <script src="vendor/katex/contrib/auto-render.min.js" defer></script>
 <script src="scripts/concept-figures.js?v=49011c60a935" defer></script>
-<script src="scripts/main.js?v=9ced2c180342" defer></script>
+<script src="scripts/main.js?v=782362d7c79b" defer></script>
 <script src="scripts/concept-sphere.js?v=eaf42f2c10dd" defer></script>
 <script src="scripts/hero-sphere.js?v=710fdb1c1ace" defer></script>

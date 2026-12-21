@@ -43,8 +43,8 @@ function initializeSite() {
   const conceptButtons = document.getElementById('artwork-concepts');
   const artworkExamples = document.getElementById('artwork-examples');
 
-  Object.entries(artwork).forEach(([concept, files]) => {
-    const label = concept.replace(/^Concept \d+ - /, '').replace(/\([^)]*\)/g, '').replace(/, especially\b.*/i, '').trim();
+  artwork.forEach(({folder, files, label: fullLabel}) => {
+    const label = fullLabel.replace(/\([^)]*\)/g, '').replace(/, especially\b.*/i, '').trim();
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'concept-box';
@@ -58,7 +58,7 @@ function initializeSite() {
       }
       artworkExamples.replaceChildren(...files.map((file, index) => {
         const image = document.createElement('img');
-        image.src = `selected-artwork-images/${encodeURIComponent(concept)}/${encodeURIComponent(file)}`;
+        image.src = `selected-artwork-images/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`;
         image.alt = `${label} — example ${index + 1}`;
         return image;
       }));
@@ -127,8 +127,8 @@ function initializeSite() {
       id: concept.id, model: mathData.model.split('/').at(-1) })),
     'interview-concepts': interviewData.concepts.map(concept => ({
       id: concept.concept_id, model: interviewData.model })),
-    'artwork-concepts': Object.keys(artwork).map(concept => ({
-      id: concept.match(/^Concept (\d+)/)[1], model: artworkData.model })),
+    'artwork-concepts': artwork.map(concept => ({
+      id: concept.concept_id, model: concept.model })),
 
   };
 

@@ -2,8 +2,8 @@
 window.uceSiteData = window.uceSiteData || {};
 window.uceSiteData.math = {
   "dataset": "ShadenA/MathNet",
-  "model": "klpeng/llama-nemotron-uce",
-  "model_revision": "9820be21802ba1d31dc4421ae3582686ff8e54cf",
+  "model": "llama-nemotron-uce",
+  "model_revision": "b45a1b83e616590d2da2887d49651ac3e44e0e6e",
   "binary_threshold": 0.91293,
   "activation_rule": "score > binary_threshold",
   "concepts": [
