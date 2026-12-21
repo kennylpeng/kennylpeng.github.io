@@ -76,6 +76,20 @@ function initializeSite() {
 {
   const concepts = document.getElementById('math-concepts');
   const examples = document.getElementById('math-examples');
+
+  // KaTeX can wrap at operators, but some fractions and sets are indivisible.
+  function fitEquations() {
+    const equations = examples.querySelectorAll('.katex-display');
+    for (const equation of equations) equation.style.fontSize = '';
+    for (const equation of equations) {
+      const width = equation.clientWidth;
+      if (width && equation.scrollWidth > width) {
+        equation.style.fontSize = `${(width - 1) / equation.scrollWidth}em`;
+      }
+    }
+  }
+  new ResizeObserver(fitEquations).observe(examples);
+
   mathData.concepts.forEach(concept => {
     const label = concept.label.replace(/\([^)]*\)/g, '').replace(/, especially\b.*/i, '').trim();
     const button = document.createElement('button');
@@ -112,6 +126,7 @@ function initializeSite() {
       }));
       examples.setAttribute('aria-label', `${label} olympiad math examples`);
       examples.scrollLeft = 0;
+      document.fonts.ready.then(fitEquations);
     });
     concepts.append(button);
   });
@@ -255,7 +270,7 @@ function initializeSite() {
       if (!dropdown.contains(event.target)) close();
     });
     dropdown.append(trigger, menu);
-    concepts.before(dropdown);
+    concepts.replaceWith(dropdown);
   });
 
 
