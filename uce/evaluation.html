@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="styles/evaluation.css?v=40c90f3c6748">
   <link rel="stylesheet" href="styles/footnotes.css">
   <script defer src="scripts/footnotes.js?v=29ae8ed73799"></script>
-  <script defer src="data/evaluation.js?v=3b0c0f96f6f2"></script>
+  <script defer src="data/evaluation.js?v=350099bd02c8"></script>
   <script defer src="scripts/evaluation.js?v=7a2f2950dfcf"></script>
-  <script defer src="data/evaluation-hypotheses.js?v=2cd6aa5ed3c8"></script>
+  <script defer src="data/evaluation-hypotheses.js?v=61fd65448d71"></script>
   <script defer src="scripts/evaluation-hypotheses.js?v=526dc337be75"></script>
 </head>
 <body>
@@ -23,9 +23,9 @@
       <h3 id="overview-heading" class="reading-width">Overview</h3>
       <p class="reading-width reading-copy">We evaluate UCEs on the task of identifying concepts that are enriched in one subset of a dataset (e.g., tweets by Democrats v. tweets by Republicans).</p>
 
-      <p class="reading-width reading-copy">UCEs can be used for this task by encoding the dataset into concepts, and selectig the concepts that are most enriched. We then evaluate on held-out data using LLM judge labels for the concepts (rather than UCE activations).</p>
+      <p class="reading-width reading-copy">We encode the training texts and select the concepts most enriched in each category. An LLM judge then checks for those concepts in held-out texts using their labels.</p>
 
-      <p class="reading-width reading-copy">Our high-level finding is that UCEs can perform as well as state-of-the-art methods trained specifically on the studied dataset. Our findings also support the use of uce-gemma and llama-nemotron-uce.</p>
+      <p class="reading-width reading-copy">Averaged across the six datasets, the judge’s annotations supported 83.13% of the hypotheses selected by llama-nemotron-uce, 81.04% for uce-gemma and 76.88% for uce-gemini. The corresponding figures were 80.00% for HypotheSAEs and 71.88% for T-SAE.</p>
 
       <p class="reading-width reading-copy"><strong>Datasets</strong></p>
       <ul class="reading-width reading-copy reading-list">
@@ -68,7 +68,7 @@
         <li><strong>Top-50 balanced F1:</strong> agreement between model activations and the judge on highly activating texts and a matching sample of inactive texts.</li>
         <li><strong>CV explained variance:</strong> how well the selected concepts jointly predict category in five-fold linear regression, using the judge’s annotations as features.</li>
       </ul>
-    <p class="reading-width reading-copy">Overall results weight the six datasets equally.</p>
+    <p class="reading-width reading-copy">The <a href="https://github.com/kennylpeng/UCE/tree/main/results/published-checkpoints-2026-12-21" target="_blank" rel="noopener noreferrer">December 21, 2026 benchmark results</a> give each of the six datasets equal weight in the overall scores.</p>
     <p class="table-key" id="table-key">Darker blue = better · <strong>Bold = best for each dataset and metric</strong> · ↑ higher / ↓ lower is better</p>
     <div class="table-container">
       <table aria-describedby="table-key table-note">
@@ -88,12 +88,12 @@
         </thead>
       </table>
     </div>
-    <p class="table-note" id="table-note">Percentages to two decimals; F1 to three. Shading compares models within each dataset and metric using unrounded values.</p>
+    <p class="table-note" id="table-note">Percentages to two decimals; F1 to three. Shading compares unrounded scores within each row. It does not indicate statistical significance between models.</p>
     <noscript><p>Enable JavaScript to view the table, or <a href="data/evaluation.csv">open the CSV</a>.</p></noscript>
     </section>
     <section class="hypotheses-section" aria-labelledby="hypotheses-heading">
       <h3 id="hypotheses-heading" class="reading-width">The hypotheses</h3>
-      <p class="reading-width reading-copy">The tables below show the 20 training-selected hypotheses for every category and model. Choose a dataset to compare the full labels across methods.</p>
+      <p class="reading-width reading-copy">The tables below show the 20 hypotheses selected for each category and model in the same benchmark run. Choose a dataset to compare the full labels across methods.</p>
       <ul class="reading-width reading-copy reading-list">
         <li><span class="concept-box hypothesis-tag supported">supported hypotheses</span> have a significant positive prevalence difference on held-out annotations.</li>
         <li><span class="concept-box hypothesis-tag reversed">reversed hypotheses</span> have a significant negative prevalence difference.</li>
@@ -134,11 +134,11 @@
       </ul>
 
       <h4>How the five methods identify concepts</h4>
-      <p class="reading-copy">Each method assigns a score to each text for each concept. We use a binary decision about presence to estimate prevalence and retain the scores to rank examples. Each UCE uses a fixed vocabulary and its supplied labels across all six datasets.</p>
+      <p class="reading-copy">We follow the <a href="https://github.com/kennylpeng/UCE/blob/main/benchmarks/docs/protocol.md" target="_blank" rel="noopener noreferrer">benchmark protocol</a> and use the <a href="https://github.com/kennylpeng/UCE/blob/main/results/published-checkpoints-2026-12-21/config.json" target="_blank" rel="noopener noreferrer">published model revisions and thresholds</a>. Each method assigns a score to each text for each concept. We use a binary decision about presence to estimate prevalence and retain the scores to rank examples. Each UCE uses a fixed vocabulary and its supplied labels across all six datasets.</p>
       <ul class="reading-copy reading-list">
-        <li><strong>uce-gemma.</strong> We use the original 80k checkpoint and count scores above 0.92 as active. Before ranking concepts, we keep the 62,312 with a supplied F1 score of at least 0.7. This filter uses the checkpoint’s metadata. We measure agreement with the test judge separately.</li>
+        <li><strong>uce-gemma.</strong> We use all 62,311 concepts in the published checkpoint. A concept is active when its score exceeds 0.92278.</li>
         <li><strong>llama-nemotron-uce.</strong> We encode each text with the released model and use its 64,735 concept labels. A concept is active when its score exceeds 0.91293.</li>
-        <li><strong>uce-gemini.</strong> We prefix each input with <code>title: none | text: </code> and obtain a 3,072-dimensional embedding from the stable version of Gemini Embedding 2, leaving the task type unset. We apply the filtered, reordered checkpoint with 69,398 concepts and count scores above 0.05 as active. These results use the stable embedding model. The checkpoint was trained with the preview version.</li>
+        <li><strong>uce-gemini.</strong> We prefix each input with <code>title: none | text: </code> and obtain a 3,072-dimensional embedding from the stable version of Gemini Embedding 2, leaving the task type unset. We use all 69,397 concepts in the published checkpoint and count scores above 0.05 as active. The checkpoint was trained with the preview version of the embedding model.</li>
       </ul>
 
       <h5>HypotheSAEs learns features and labels for each dataset</h5>
@@ -163,7 +163,7 @@
       <aside class="worked-example" aria-labelledby="news-example">
         <h5 id="news-example">A worked example from AG News</h5>
         <p class="reading-copy">On the training split, llama-nemotron-uce activated <span class="concept-box hypothesis-tag supported">Olympic Games and related topics</span> for 570 of 2,000 sports articles (28.5%) and 69 of 6,000 other articles (1.15%). This put the concept among the top 20 for sports.</p>
-        <p class="reading-copy">On the test split, the judge identified the concept in 50.3% of sports articles and 6.0% of other articles. The difference of <strong>44.3 percentage points</strong> was statistically significant after correction. The hypothesis predicted the direction of the difference, so it counts as supported even though the judge and encoder estimated different rates.</p>
+        <p class="reading-copy">On the test split, the judge identified the concept in 53.85% of sports articles and 8.75% of other articles. The difference of <strong>45.10 percentage points</strong> was statistically significant after correction. The hypothesis predicted the direction of the difference, so it counts as supported even though the judge and encoder estimated different rates.</p>
       </aside>
 
       <h4>How to read the performance measures</h4>
@@ -184,7 +184,7 @@
       <p class="reading-copy">We divide the test texts into five folds, preserving category proportions as closely as possible and keeping preference pairs together. We fit on four folds and predict the fifth, rotating until each text has a prediction from a model that did not train on it. For each category we compute one minus the ratio of residual variance to the variance of the category indicator. We average across categories and report the result as a percentage.</p>
 
       <h5>Missing judgments and overall scores</h5>
-      <p class="reading-copy">The prevalence tests and F1 scores use only valid yes/no answers. Regression requires complete rows. For RLHF Helpful, we applied one recorded “no” override for uce-gemma (text 15474, concept 40522) and excluded one pair with an incomplete judgment for llama-nemotron-uce. These adjustments affect only the regression.</p>
+      <p class="reading-copy">Prevalence tests and F1 scores use only valid yes/no answers. Regression requires a judgment for every selected concept. One RLHF Helpful pair had an incomplete judgment for llama-nemotron-uce, so we excluded both responses from that regression. All other regressions used the full test split.</p>
       <p class="reading-copy">For each metric, the <strong>Overall</strong> row is the arithmetic mean of the six dataset scores. Each dataset receives the same weight regardless of its number of texts or categories.</p>
     </section>
     <section class="footnotes reading-width" role="doc-endnotes" aria-labelledby="notes-heading">

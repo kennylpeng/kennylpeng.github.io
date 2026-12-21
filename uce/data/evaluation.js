@@ -13,8 +13,8 @@ window.uceSiteData.evaluation = {
       "dataset": "Political tweets",
       "metric": "Significant correct (%)",
       "values": [
-        82.5,
-        92.5,
+        85.0,
+        90.0,
         82.5,
         80.0,
         57.49999999999999
@@ -35,9 +35,9 @@ window.uceSiteData.evaluation = {
       "dataset": "Political tweets",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.8988205758683024,
-        0.9113809641341856,
-        0.9117271738855738,
+        0.9236105316392195,
+        0.9114127845837183,
+        0.9141960000606055,
         0.8395174536817163,
         0.6894139775492572
       ]
@@ -46,9 +46,9 @@ window.uceSiteData.evaluation = {
       "dataset": "Political tweets",
       "metric": "CV explained variance (%)",
       "values": [
-        23.503469191406666,
-        24.663500382751234,
-        19.58059064682104,
+        23.706719617248122,
+        24.165025225890712,
+        21.05178237145614,
         26.257480199463178,
         17.590908716011
       ]
@@ -79,9 +79,9 @@ window.uceSiteData.evaluation = {
       "dataset": "Math",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.8529576364855899,
-        0.8595427785044322,
-        0.8442633488696305,
+        0.8528324760954543,
+        0.8586860897387945,
+        0.8449942273282914,
         0.9119810672015186,
         0.6805088388761672
       ]
@@ -91,9 +91,9 @@ window.uceSiteData.evaluation = {
       "metric": "CV explained variance (%)",
       "values": [
         70.3237176110224,
-        72.69282350828497,
-        72.15055058249591,
-        69.04945823998206,
+        71.68051797022868,
+        72.13477031388892,
+        69.05296227998092,
         52.861613360085514
       ]
     },
@@ -113,7 +113,7 @@ window.uceSiteData.evaluation = {
       "metric": "Significant incorrect (%)",
       "values": [
         0.0,
-        2.5,
+        5.0,
         2.5,
         2.5,
         10.0
@@ -123,9 +123,9 @@ window.uceSiteData.evaluation = {
       "dataset": "RLHF Harmless",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.8428956044264811,
-        0.8448651565671519,
-        0.6510050600649905,
+        0.8276966612559953,
+        0.8454833375170343,
+        0.6304209289209248,
         0.8670564837440555,
         0.7508896872122943
       ]
@@ -134,20 +134,64 @@ window.uceSiteData.evaluation = {
       "dataset": "RLHF Harmless",
       "metric": "CV explained variance (%)",
       "values": [
-        3.695294288407891,
-        4.308522499007306,
-        4.059725079237831,
+        3.6409895913226853,
+        4.422680696061343,
+        4.390953082822979,
         4.935241895609266,
         3.57204072516204
+      ]
+    },
+    {
+      "dataset": "Rotten Tomatoes",
+      "metric": "Significant correct (%)",
+      "values": [
+        75.0,
+        67.5,
+        60.0,
+        67.5,
+        57.49999999999999
+      ]
+    },
+    {
+      "dataset": "Rotten Tomatoes",
+      "metric": "Significant incorrect (%)",
+      "values": [
+        0.0,
+        2.5,
+        7.5,
+        5.0,
+        2.5
+      ]
+    },
+    {
+      "dataset": "Rotten Tomatoes",
+      "metric": "Top-50 balanced F1",
+      "values": [
+        0.7609346476565134,
+        0.7835905266822725,
+        0.8067974750897479,
+        0.8088146653233264,
+        0.6033729685553577
+      ]
+    },
+    {
+      "dataset": "Rotten Tomatoes",
+      "metric": "CV explained variance (%)",
+      "values": [
+        69.11833985239882,
+        69.17849212045523,
+        67.82622176991524,
+        55.80068760950555,
+        57.655849868273904
       ]
     },
     {
       "dataset": "RLHF Helpful",
       "metric": "Significant correct (%)",
       "values": [
-        70.0,
-        75.0,
-        60.0,
+        65.0,
+        72.5,
+        57.49999999999999,
         62.5,
         80.0
       ]
@@ -167,9 +211,9 @@ window.uceSiteData.evaluation = {
       "dataset": "RLHF Helpful",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.8490742393207544,
-        0.8549530493751434,
-        0.6730588115510764,
+        0.8459964117718595,
+        0.8526435457848482,
+        0.6651749934766782,
         0.8949694463415124,
         0.6870096747210677
       ]
@@ -178,62 +222,18 @@ window.uceSiteData.evaluation = {
       "dataset": "RLHF Helpful",
       "metric": "CV explained variance (%)",
       "values": [
-        3.3098760680650874,
-        3.5425189426290027,
-        2.7683429450000796,
+        3.2568271942829186,
+        3.4897699662897685,
+        2.6358795136656954,
         3.0895271381559675,
         2.7833138886529163
-      ]
-    },
-    {
-      "dataset": "Rotten Tomatoes",
-      "metric": "Significant correct (%)",
-      "values": [
-        75.0,
-        65.0,
-        60.0,
-        67.5,
-        57.49999999999999
-      ]
-    },
-    {
-      "dataset": "Rotten Tomatoes",
-      "metric": "Significant incorrect (%)",
-      "values": [
-        0.0,
-        5.0,
-        7.5,
-        5.0,
-        2.5
-      ]
-    },
-    {
-      "dataset": "Rotten Tomatoes",
-      "metric": "Top-50 balanced F1",
-      "values": [
-        0.7597404586648893,
-        0.7874770174775502,
-        0.7875143263491682,
-        0.8088146653233264,
-        0.6033729685553577
-      ]
-    },
-    {
-      "dataset": "Rotten Tomatoes",
-      "metric": "CV explained variance (%)",
-      "values": [
-        69.11833985239882,
-        70.85041371645401,
-        67.75194699963866,
-        55.80068760950555,
-        57.655849868273904
       ]
     },
     {
       "dataset": "News",
       "metric": "Significant correct (%)",
       "values": [
-        92.5,
+        93.75,
         96.25,
         95.0,
         97.5,
@@ -255,9 +255,9 @@ window.uceSiteData.evaluation = {
       "dataset": "News",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.9142659064138987,
-        0.9292609633267213,
-        0.9036684390283651,
+        0.9154886370669845,
+        0.9228018404491405,
+        0.9004280600483152,
         0.8221847051895714,
         0.8312895773052044
       ]
@@ -266,9 +266,9 @@ window.uceSiteData.evaluation = {
       "dataset": "News",
       "metric": "CV explained variance (%)",
       "values": [
-        60.935199314938316,
-        63.09800796899001,
-        61.6182368070465,
+        60.71295314000977,
+        62.38156928207157,
+        61.753061030222575,
         50.336474375016216,
         63.14248836663625
       ]
@@ -277,9 +277,9 @@ window.uceSiteData.evaluation = {
       "dataset": "Overall",
       "metric": "Significant correct (%)",
       "values": [
-        81.25,
-        83.54166666666667,
-        77.29166666666667,
+        81.04166666666667,
+        83.125,
+        76.875,
         80.0,
         71.875
       ]
@@ -299,9 +299,9 @@ window.uceSiteData.evaluation = {
       "dataset": "Overall",
       "metric": "Top-50 balanced F1",
       "values": [
-        0.8529590701966526,
-        0.8645799882308639,
-        0.7952061932914675,
+        0.8544265609143378,
+        0.862436354125968,
+        0.7936686141540937,
         0.8574206369136168,
         0.7070807873698914
       ]
@@ -310,10 +310,10 @@ window.uceSiteData.evaluation = {
       "dataset": "Overall",
       "metric": "CV explained variance (%)",
       "values": [
-        38.48098272103986,
-        39.85929783635275,
-        37.988232176706674,
-        34.911478242955376,
+        38.45992450104745,
+        39.21967587683288,
+        38.29877801366193,
+        34.91206224962185,
         32.93436915413694
       ]
     }
