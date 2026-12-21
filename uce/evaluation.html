@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation · Universal Concept Encoders</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/evaluation.css?v=40c90f3c6748">
+  <link rel="stylesheet" href="styles/footnotes.css">
+  <script defer src="scripts/footnotes.js?v=29ae8ed73799"></script>
+  <script defer src="data/evaluation.js?v=3b0c0f96f6f2"></script>
+  <script defer src="scripts/evaluation.js?v=7a2f2950dfcf"></script>
+  <script defer src="data/evaluation-hypotheses.js?v=2cd6aa5ed3c8"></script>
+  <script defer src="scripts/evaluation-hypotheses.js?v=526dc337be75"></script>
+</head>
+<body>
+  <header>
+    <a class="back-link" href="main.html">← Universal Concept Encoders</a>
+    <h1 class="concept-box">Evaluation</h1>
+  </header>
+  <main>
+    <section class="reading-section" aria-labelledby="overview-heading">
+      <h3 id="overview-heading" class="reading-width">Overview</h3>
+      <p class="reading-width reading-copy">We evaluate UCEs on the task of identifying concepts that are enriched in one subset of a dataset (e.g., tweets by Democrats v. tweets by Republicans).</p>
+
+      <p class="reading-width reading-copy">UCEs can be used for this task by encoding the dataset into concepts, and selectig the concepts that are most enriched. We then evaluate on held-out data using LLM judge labels for the concepts (rather than UCE activations).</p>
+
+      <p class="reading-width reading-copy">Our high-level finding is that UCEs can perform as well as state-of-the-art methods trained specifically on the studied dataset. Our findings also support the use of uce-gemma and llama-nemotron-uce.</p>
+
+      <p class="reading-width reading-copy"><strong>Datasets</strong></p>
+      <ul class="reading-width reading-copy reading-list">
+        <li><a href="https://huggingface.co/datasets/Jacobvs/PoliticalTweets" target="_blank" rel="noopener noreferrer">PoliticalTweets</a>: Democrat versus Republican tweets.</li>
+        <li><a href="https://huggingface.co/datasets/ShadenA/MathNet" target="_blank" rel="noopener noreferrer">MathNet</a>: math problems grouped by topic.</li>
+        <li><a href="https://huggingface.co/datasets/fancyzhx/ag_news" target="_blank" rel="noopener noreferrer">AG News</a>: news articles grouped by topic.</li>
+        <li><a href="https://huggingface.co/datasets/cornell-movie-review-data/rotten_tomatoes" target="_blank" rel="noopener noreferrer">Rotten Tomatoes</a>: negative versus positive movie reviews.</li>
+        <li><a href="https://huggingface.co/datasets/Anthropic/hh-rlhf" target="_blank" rel="noopener noreferrer">Anthropic’s HH-RLHF</a>: separate helpfulness and harmlessness evaluations, each comparing chosen and rejected AI responses.</li>
+      </ul>
+      <p class="reading-width reading-copy"><strong>Methods and baselines</strong></p>
+      <ul class="reading-width reading-copy reading-list">
+        <li>Universal Concept Encoders: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>, <a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a>.</li>
+        <li><a href="https://github.com/rmovva/HypotheSAEs" target="_blank" rel="noopener noreferrer">HypotheSAEs</a>: a sparse autoencoder and concept descriptions learned separately for each dataset.</li>
+        <li><a href="https://github.com/AI4LIFE-GROUP/temporal-saes" target="_blank" rel="noopener noreferrer">T-SAE</a>: a pretrained token-level sparse autoencoder with its existing labels.<sup><a href="#fn-tsae" id="fnref-tsae" role="doc-noteref" data-footnote aria-label="Footnote 1">1</a></sup></li>
+      </ul>
+      <p class="reading-width reading-copy">All methods use the same train/test splits.</p>
+      <figure class="protocol" aria-label="Evaluation protocol. Encode, select, and evaluate.">
+        <ol class="protocol-steps">
+          <li class="protocol-step">
+            <strong>Encode</strong>
+            <span>Run each model on the training texts and record which concepts activate for each text.</span>
+          </li>
+          <li class="protocol-step">
+            <strong>Select</strong>
+            <span>For each category, select the 20 concepts with the strongest evidence of higher prevalence than in other categories.</span>
+          </li>
+          <li class="protocol-step">
+            <strong>Evaluate</strong>
+            <span>Ask an LLM judge which concepts appear in held-out texts. Test whether the predicted category differences hold.</span>
+          </li>
+        </ol>
+      </figure>
+    </section>
+
+    <section class="performance-summary" aria-label="Metrics and Results">
+    <h3 class="reading-width">Metrics and Results</h3>
+    <p class="reading-width reading-copy">For each method and category, we select 20 concepts that are enriched in the training texts relative to the other categories. These selections form hypotheses about which concepts characterize each group. We then ask an LLM judge whether each selected concept is present in each held-out test text.</p>
+    <ul class="reading-width reading-copy reading-list">
+        <li><strong>Significant correct / incorrect:</strong> the share of hypotheses supported or reversed on held-out annotations, after correcting for multiple tests.</li>
+        <li><strong>Top-50 balanced F1:</strong> agreement between model activations and the judge on highly activating texts and a matching sample of inactive texts.</li>
+        <li><strong>CV explained variance:</strong> how well the selected concepts jointly predict category in five-fold linear regression, using the judge’s annotations as features.</li>
+      </ul>
+    <p class="reading-width reading-copy">Overall results weight the six datasets equally.</p>
+    <p class="table-key" id="table-key">Darker blue = better · <strong>Bold = best for each dataset and metric</strong> · ↑ higher / ↓ lower is better</p>
+    <div class="table-container">
+      <table aria-describedby="table-key table-note">
+        <caption class="sr-only">Performance of five methods by dataset and metric</caption>
+        <colgroup class="description-cols"><col><col></colgroup>
+        <colgroup span="3"></colgroup>
+        <colgroup></colgroup>
+        <colgroup></colgroup>
+        <thead>
+          <tr class="model-groups">
+            <td class="metric-column" colspan="2"></td>
+            <th scope="colgroup" colspan="3">Universal Concept Encoders</th>
+            <th scope="col">Dataset-specific training</th>
+            <th scope="col">Token-level SAE</th>
+          </tr>
+          <tr id="model-headings"><th scope="col" class="dataset-column">Dataset</th><th scope="col" class="metric-column">Metric</th></tr>
+        </thead>
+      </table>
+    </div>
+    <p class="table-note" id="table-note">Percentages to two decimals; F1 to three. Shading compares models within each dataset and metric using unrounded values.</p>
+    <noscript><p>Enable JavaScript to view the table, or <a href="data/evaluation.csv">open the CSV</a>.</p></noscript>
+    </section>
+    <section class="hypotheses-section" aria-labelledby="hypotheses-heading">
+      <h3 id="hypotheses-heading" class="reading-width">The hypotheses</h3>
+      <p class="reading-width reading-copy">The tables below show the 20 training-selected hypotheses for every category and model. Choose a dataset to compare the full labels across methods.</p>
+      <ul class="reading-width reading-copy reading-list">
+        <li><span class="concept-box hypothesis-tag supported">supported hypotheses</span> have a significant positive prevalence difference on held-out annotations.</li>
+        <li><span class="concept-box hypothesis-tag reversed">reversed hypotheses</span> have a significant negative prevalence difference.</li>
+        <li><span class="concept-box hypothesis-tag not-significant">unsupported hypotheses</span> have no statistically significant prevalence difference.</li>
+      </ul>
+      <p class="hypotheses-intro reading-width">Each hypothesis predicts that a concept is more prevalent in the named category than in the remaining categories. Full concept labels are shown below.</p>
+      <p class="table-note reading-width">Outcomes use held-out annotation prevalence and Bonferroni-adjusted Fisher tests (20 hypotheses per category, p ≤ 0.05 for supported; p &lt; 0.05 for reversed). Hover a concept for its ID, prevalence difference, and adjusted p-value.</p>
+      <label class="hypothesis-dataset-choice reading-width" for="hypothesis-dataset">Dataset
+        <select id="hypothesis-dataset" class="concept-select" aria-controls="hypothesis-tables"></select>
+      </label>
+      <div id="hypothesis-tables"></div>
+    </section>
+    <div class="appendix-band">
+    <section class="reading-section baseline-appendix reading-width" aria-labelledby="baselines-heading">
+      <h3 id="baselines-heading">Appendix — Methods and evaluation</h3>
+      <p class="reading-copy">Do the differences a method discovers hold up on new texts? Do its activations agree with a judge’s reading of the labels? How much information about the categories do the selected concepts capture together?</p>
+
+      <h4>Data and splits</h4>
+      <p class="reading-copy">We draw two disjoint samples from each source’s training data. All five methods use the same texts. We use one split to select concepts and the other to evaluate them. Within each dataset, the two splits have the same number of texts in each category.</p>
+      <table class="split-sizes">
+        <caption class="sr-only">Number of texts in each evaluation split</caption>
+        <thead>
+          <tr><th scope="col">Dataset</th><th scope="col">Categories</th><th scope="col">Train</th><th scope="col">Test</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Political tweets</th><td>Democrat, Republican</td><td>4,000</td><td>4,000</td></tr>
+          <tr><th scope="row">MathNet</th><td>Algebra, discrete math, geometry, number theory</td><td>6,745</td><td>6,745</td></tr>
+          <tr><th scope="row">RLHF Harmless</th><td>Chosen, rejected</td><td>20,000</td><td>20,000</td></tr>
+          <tr><th scope="row">RLHF Helpful</th><td>Chosen, rejected</td><td>20,000</td><td>20,000</td></tr>
+          <tr><th scope="row">Rotten Tomatoes</th><td>Negative, positive</td><td>4,000</td><td>4,000</td></tr>
+          <tr><th scope="row">AG News</th><td>Business, science and technology, sports, world</td><td>8,000</td><td>8,000</td></tr>
+        </tbody>
+      </table>
+      <ul class="reading-copy reading-list">
+        <li>We normalize whitespace, keep the first 180 words and remove texts shorter than 15 characters. Within each dataset, we discard duplicates after ignoring capitalization.</li>
+        <li>For MathNet, we use text-only problems that map to one topic and group combinatorics with discrete math. Each split contains 2,000 algebra, 1,688 discrete math, 1,676 geometry and 1,381 number theory problems.</li>
+        <li>For each preference dataset, we use only the final assistant reply from each version of a conversation. The chosen and rejected replies to the same prompt stay together in the same split. Each split contains 10,000 pairs.</li>
+      </ul>
+
+      <h4>How the five methods identify concepts</h4>
+      <p class="reading-copy">Each method assigns a score to each text for each concept. We use a binary decision about presence to estimate prevalence and retain the scores to rank examples. Each UCE uses a fixed vocabulary and its supplied labels across all six datasets.</p>
+      <ul class="reading-copy reading-list">
+        <li><strong>uce-gemma.</strong> We use the original 80k checkpoint and count scores above 0.92 as active. Before ranking concepts, we keep the 62,312 with a supplied F1 score of at least 0.7. This filter uses the checkpoint’s metadata. We measure agreement with the test judge separately.</li>
+        <li><strong>llama-nemotron-uce.</strong> We encode each text with the released model and use its 64,735 concept labels. A concept is active when its score exceeds 0.91293.</li>
+        <li><strong>uce-gemini.</strong> We prefix each input with <code>title: none | text: </code> and obtain a 3,072-dimensional embedding from the stable version of Gemini Embedding 2, leaving the task type unset. We apply the filtered, reordered checkpoint with 69,398 concepts and count scores above 0.05 as active. These results use the stable embedding model. The checkpoint was trained with the preview version.</li>
+      </ul>
+
+      <h5>HypotheSAEs learns features and labels for each dataset</h5>
+      <ul class="reading-copy reading-list">
+        <li><strong>Training.</strong> We train a separate Top-K sparse autoencoder on Gemini Embedding 2 vectors for each dataset. It retains the eight highest activations among 128 features per text. We fit on 90% of the training groups and reserve 10% for validation and early stopping. A positive score counts as an activation.</li>
+        <li><strong>Label generation.</strong> After selecting features on the training split, we ask <code>gpt-6-sol</code> for three candidate descriptions per feature. Each request includes up to 10 highly activating texts and 10 randomly sampled inactive texts.</li>
+        <li><strong>Label selection.</strong> For each feature, <code>gpt-6-luna</code> evaluates all three descriptions on the same set of up to 50 high-scoring active and 50 random inactive training texts. We keep the description whose judgments best match feature activations by F1. These examples can overlap with the generation examples. All come from the training split.</li>
+      </ul>
+
+      <h5>T-SAE combines token activations into a score for each text</h5>
+      <p class="reading-copy">We apply the pretrained 16,384-feature temporal sparse autoencoder to layer 12 of Gemma-2-2B. We apply the autoencoder’s learned threshold and take each feature’s maximum activation across tokens, excluding padding and beginning-of-sequence tokens.</p>
+      <p class="reading-copy">We keep the 12,696 features with supplied labels. When labels match after we normalize whitespace and capitalization, we merge the features and keep their maximum score. This gives 9,270 concepts. A score above 10<sup>−6</sup> counts as active.</p>
+
+      <h4>How we select and test hypotheses</h4>
+      <ol class="reading-copy reading-list">
+        <li><strong>Estimate the difference.</strong> For each category, we compare the fraction of training texts that activate a concept in that category with the fraction in all other categories pooled together. We require at least 10 activations across the training split.</li>
+        <li><strong>Rank the concepts.</strong> We rank by the lower endpoint of a 99% confidence interval for the difference. We subtract 2.576 times the estimated standard error from the observed difference, so a less precise estimate ranks lower for the same observed difference. We take the top 20 per category.</li>
+        <li><strong>State the prediction.</strong> Each selection predicts that the concept will be more prevalent in that category on new texts. A concept selected for two categories gives two hypotheses. Across 16 categories and five methods, this yields 1,600 hypotheses.</li>
+        <li><strong>Collect test judgments.</strong> For each distinct selected concept and test text, we give <code>gpt-6-luna</code> the label and text and ask for a yes or no answer with a short explanation. The prompt omits the category, activation score and predicted direction. We reuse judgments only when the label, text, prompt and judge settings match.</li>
+      </ol>
+
+      <aside class="worked-example" aria-labelledby="news-example">
+        <h5 id="news-example">A worked example from AG News</h5>
+        <p class="reading-copy">On the training split, llama-nemotron-uce activated <span class="concept-box hypothesis-tag supported">Olympic Games and related topics</span> for 570 of 2,000 sports articles (28.5%) and 69 of 6,000 other articles (1.15%). This put the concept among the top 20 for sports.</p>
+        <p class="reading-copy">On the test split, the judge identified the concept in 50.3% of sports articles and 6.0% of other articles. The difference of <strong>44.3 percentage points</strong> was statistically significant after correction. The hypothesis predicted the direction of the difference, so it counts as supported even though the judge and encoder estimated different rates.</p>
+      </aside>
+
+      <h4>How to read the performance measures</h4>
+      <h5>Do the predicted differences hold up?</h5>
+      <p class="reading-copy">For each hypothesis, we count the judge’s yes and no answers inside and outside the category. We apply a two-sided Fisher’s exact test and adjust for the 20 tests in that category for that method. The Bonferroni-adjusted p-value is the smaller of 1 and 20 times the raw p-value.</p>
+      <ul class="reading-copy reading-list">
+        <li><strong>Significant correct</strong> is the percentage of hypotheses with a positive test difference and adjusted p ≤ 0.05.</li>
+        <li><strong>Significant incorrect</strong> is the percentage with a negative test difference and adjusted p &lt; 0.05.</li>
+        <li>The remaining hypotheses are unsupported. A small or uncertain difference can fall in this group even when its direction matches the prediction.</li>
+      </ul>
+
+      <h5>Do the labels describe the texts that activate them?</h5>
+      <p class="reading-copy">For <strong>Top-50 balanced F1</strong>, we take up to 50 of the highest-scoring active test texts for each distinct selected concept and sample the same number of inactive texts at random without replacement. If either group has fewer than 50 texts, the smaller group sets the sample size for both.</p>
+      <p class="reading-copy">We treat activation as the prediction and the judge’s answer as the reference. F1 is the harmonic mean of precision and recall. We average F1 across distinct concepts, counting each once even if several categories selected it. The balanced sample emphasizes strong activations, so the score can differ from F1 across all texts.</p>
+
+      <h5>How much category information do the concepts capture together?</h5>
+      <p class="reading-copy">For <strong>CV explained variance</strong>, each test text gets one binary feature per distinct selected concept, using the judge’s answers. We fit ordinary least squares to predict a separate yes/no indicator for each category. This measures how informative the selected labels are when the judge applies them.</p>
+      <p class="reading-copy">We divide the test texts into five folds, preserving category proportions as closely as possible and keeping preference pairs together. We fit on four folds and predict the fifth, rotating until each text has a prediction from a model that did not train on it. For each category we compute one minus the ratio of residual variance to the variance of the category indicator. We average across categories and report the result as a percentage.</p>
+
+      <h5>Missing judgments and overall scores</h5>
+      <p class="reading-copy">The prevalence tests and F1 scores use only valid yes/no answers. Regression requires complete rows. For RLHF Helpful, we applied one recorded “no” override for uce-gemma (text 15474, concept 40522) and excluded one pair with an incomplete judgment for llama-nemotron-uce. These adjustments affect only the regression.</p>
+      <p class="reading-copy">For each metric, the <strong>Overall</strong> row is the arithmetic mean of the six dataset scores. Each dataset receives the same weight regardless of its number of texts or categories.</p>
+    </section>
+    <section class="footnotes reading-width" role="doc-endnotes" aria-labelledby="notes-heading">
+      <h3 id="notes-heading">Notes</h3>
+      <ol>
+        <li id="fn-tsae" role="doc-endnote"><span class="footnote-content">T-SAE was also used by Jacob Carlson in <a href="https://arxiv.org/pdf/2511.01680" target="_blank" rel="noopener noreferrer"><cite>Interpretable Discovery from Unstructured Data: A High-Dimensional Approach</cite></a>.</span><a class="footnote-back" href="#fnref-tsae" role="doc-backlink" aria-label="Back to footnote 1 reference">↩</a></li>
+      </ol>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

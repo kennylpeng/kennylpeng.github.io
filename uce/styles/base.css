@@ -1,0 +1,17 @@
+  body { font-size: 20px; }
+  a:link, a:visited { color: #0000ee; }
+  h1, h2, h3 { font-family: Arial, sans-serif; }
+  h2, h3 { margin-top: 2em; }
+  .concept-box, .concept-select {
+    display: inline-block;
+    padding: .15rem .45rem;
+    border: 1px solid #0000ee;
+    border-radius: .3rem;
+    background: #fff;
+    color: #0000ee;
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: none;
+  }

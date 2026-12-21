@@ -1,0 +1,30 @@
+#shakespeare-concepts { display: none; }
+.shakespeare-prevalence { margin-top: 12px; }
+.shakespeare-map { overflow: visible; }
+.shakespeare-chart-inner { box-sizing: border-box; width: 100%; padding-bottom: 8px; }
+.shakespeare-map table { table-layout: fixed; border-spacing: 2px 3px; width: 100%; font: 400 14px/1.3 Arial, sans-serif; }
+.shakespeare-map col:first-child { width: 40px; }
+.shakespeare-map th { font-weight: 400; text-align: center; }
+.shakespeare-map tbody th, .shakespeare-map thead th:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #fff; }
+.shakespeare-map thead th { height: 150px; vertical-align: bottom; padding-bottom: 8px; }
+.shakespeare-map .shakespeare-groups td { padding: 10px 0 0; color: #0000ee; font-weight: 400; text-align: center; }
+.shakespeare-map tbody .shakespeare-group-start { border-left: 7px solid #fff; }
+.shakespeare-play-heading { position: relative; }
+.shakespeare-play-heading span { position: absolute; bottom: 10px; left: 50%; white-space: nowrap; transform: rotate(-45deg); transform-origin: left bottom; text-align: left; }
+.shakespeare-map td { padding: 0; }
+.shakespeare-tile { display: block; width: 100%; min-height: 30px; padding: 4px 0; border: 0; border-radius: 2px; font: 400 14px/1.3 Arial, sans-serif; cursor: pointer; }
+.shakespeare-tile:is(:hover, :focus-visible) { outline: 2px solid #0000ee; outline-offset: 1px; }
+.shakespeare-scale, .shakespeare-act-detail { color: #6b7280; font: 400 14px/1.5 Arial, sans-serif; }
+.shakespeare-scale { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 12px; align-items: center; margin: 8px 0 10px; }
+.shakespeare-gradient { display: inline-block; width: 80px; height: 9px; background: linear-gradient(to right, hsl(225 85% 98%), hsl(225 85% 54%)); border-radius: 2px; }
+.shakespeare-act-detail { min-height: 3em; margin: 10px 0 0; }
+.shakespeare-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 999px) {
+  .shakespeare-chart-inner { width: 100%; padding-right: clamp(80px, 20vw, 150px); }
+  .shakespeare-map table { border-spacing: 1px 3px; font-size: clamp(8px, 1.45vw, 14px); }
+  .shakespeare-map col:first-child { width: clamp(18px, 4vw, 40px); }
+  .shakespeare-map thead th { height: clamp(100px, 16vw, 150px); }
+  .shakespeare-tile { font-size: clamp(7px, 2.2vw, 14px); min-height: 24px; padding: 3px 0; }
+  .shakespeare-map tbody .shakespeare-group-start { border-left-width: 3px; }
+  .shakespeare-map .shakespeare-groups td { font-size: clamp(9px, 2.5vw, 14px); }
+}
