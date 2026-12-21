@@ -38,10 +38,7 @@
   .concept-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 10; max-height: 320px; overflow-y: auto; padding: 4px; background: #fff; border: 1px solid #0000ee; border-radius: .3rem; box-shadow: 0 8px 24px rgb(23 32 44 / .12); }
   .concept-option { display: block; width: 100%; padding: .4rem .45rem; border: 0; border-radius: .2rem; background: #fff; color: #0000ee; font: 400 16px/1.45 Arial, sans-serif; text-align: left; cursor: pointer; }
   .concept-option:is(:hover, :focus-visible, [aria-selected="true"]) { background: #eaf2fb; }
-  .concept-factor { flex-shrink: 0; font-size: 12px; font-weight: 400; }
   @media (max-width: 540px) { .concept-meta { font-size: 10px; } }
-  .concept-dropdown [data-party="Democrat"] .concept-factor { color: #1d4ed8; }
-  .concept-dropdown [data-party="Republican"] .concept-factor { color: #b91c1c; }
   .concept-group-label { padding: .5rem .45rem .25rem; font: 600 12px/1.4 Arial, sans-serif; color: #6b7280; }
 
   .passive-concepts .concept-box:not([aria-current]) {
@@ -177,36 +174,6 @@
 <p class="demo-label">Activating inputs</p>
 <div id="math-examples" role="region" aria-label="Olympiad math examples" tabindex="0"></div>
 
-<h3>Compare Democrat and Republican tweets</h3>
-<p class="dataset-caption">4,000 political tweets (2021–2022) from <a href="https://huggingface.co/datasets/Jacobvs/PoliticalTweets" target="_blank" rel="noopener noreferrer">PoliticalTweets</a>.</p>
-
-
-<p>Each point shows how often uce-gemma detects a concept in tweets by Democratic and Republican politicians. We count scores above 0.92278 as active.</p>
-<style>
-  .tweet-chart { margin-bottom: 16px; font: 400 13px/1.4 Arial, sans-serif; }
-  .tweet-scatter { display: block; width: 100%; height: auto; }
-  .tweet-point { cursor: pointer; outline: none; }
-  .tweet-point[data-party="Democrat"] { color: #1d4ed8; }
-  .tweet-point[data-party="Republican"] { color: #b91c1c; }
-  .tweet-point .dot { fill: currentColor; stroke: #fff; stroke-width: 1.5; }
-  .tweet-point:is(:hover, :focus-visible, [aria-pressed="true"]) .dot { r: 8; stroke: #17202c; stroke-width: 2; }
-  .tweet-tag text { font-size: 12px; fill: currentColor; }
-  .tweet-tag rect { fill: #fff; stroke: currentColor; stroke-width: 1; }
-  .tweet-point:is(:hover, :focus-visible, [aria-pressed="true"]) .tweet-tag rect { stroke-width: 2; }
-  .tweet-selection { margin: 4px 0 0; }
-  .tweet-selection small { margin-left: .6em; color: #6b7280; font-size: 11px; }
-  .tweet-selection .tweet-ratio { margin-left: .6em; white-space: nowrap; }
-  .tweet-selection[data-party="Democrat"] .tweet-ratio { color: #1d4ed8; }
-  .tweet-selection[data-party="Republican"] .tweet-ratio { color: #b91c1c; }
-</style>
-
-<div id="tweet-concepts" class="tweet-chart" aria-label="Concept prevalence by party">
-  <div class="tweet-scatter-viewport">
-  <svg id="tweet-scatter" class="tweet-scatter" viewBox="0 0 700 500" role="group" aria-labelledby="tweet-scatter-title tweet-scatter-description"></svg>
-  </div>
-  <p id="tweet-selection" class="tweet-selection" aria-live="polite"></p>
-</div>
-
 <h3>Quantify themes across Shakespeare</h3>
 <p class="dataset-caption">28,098 passages across 38 plays from <a href="https://www.gutenberg.org/ebooks/100" target="_blank" rel="noopener noreferrer">Project Gutenberg’s Complete Works of William Shakespeare</a>.</p>
 
@@ -312,7 +279,6 @@
 <script src="data/hero-concepts.js?v=b7764856cee2" defer></script>
 <script src="data/interviews.js?v=a2eb451b2c34" defer></script>
 <script src="data/artwork.js?v=f41124715371" defer></script>
-<script src="data/tweets-main.js?v=16474bc86585" defer></script>
 <script src="data/math.js?v=b671b3ed5f8e" defer></script>
 <script src="data/headline-regression.js?v=c956ef4e5253" defer></script>
 <script src="data/headline-examples.js?v=672fdc22e943" defer></script>
@@ -323,6 +289,6 @@
 <script src="vendor/katex/katex.min.js" defer></script>
 <script src="vendor/katex/contrib/auto-render.min.js" defer></script>
 <script src="scripts/concept-figures.js?v=49011c60a935" defer></script>
-<script src="scripts/main.js?v=96daa0d5bcd4" defer></script>
+<script src="scripts/main.js?v=00a991c63179" defer></script>
 <script src="scripts/concept-sphere.js?v=eaf42f2c10dd" defer></script>
 <script src="scripts/hero-sphere.js?v=710fdb1c1ace" defer></script>

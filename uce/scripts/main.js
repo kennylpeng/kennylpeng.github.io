@@ -70,7 +70,7 @@ function initializeSite() {
   conceptButtons.firstElementChild.click();
 
 
-  initializeTweetScatter(tweetData);
+  if (document.getElementById('tweet-scatter')) initializeTweetScatter(tweetData);
 
 
 {
@@ -163,7 +163,7 @@ function initializeSite() {
     menu.className = 'concept-menu';
     menu.id = `${concepts.id}-options`;
     menu.setAttribute('role', 'listbox');
-    const name = concepts.getAttribute('aria-label') || 'Tweet concepts';
+    const name = concepts.getAttribute('aria-label') || 'Concepts';
     menu.setAttribute('aria-label', name);
     menu.hidden = true;
     const options = [];
