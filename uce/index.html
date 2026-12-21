@@ -241,7 +241,7 @@
 
 <p>We are releasing three UCEs: uce-gemma, uce-gemini, and llama-nemotron-uce. uce-gemma is lightweight (small enough to run easily on a laptop) and multimodal.</p>
 
-<p><img class="resource-logo" src="images/logos/huggingface.svg" alt="" width="30" height="30">Download from Hugging Face: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/uce-gemini-80k" target="_blank" rel="noopener noreferrer">uce-gemini</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>.</p>
+<p><img class="resource-logo" src="images/logos/huggingface.svg" alt="" width="30" height="30">Download from Hugging Face: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>.</p>
 
 <p><img class="resource-logo" src="images/logos/colab.png" alt="" width="30" height="30">Try uce-gemma in a <a href="https://colab.research.google.com/drive/1AN_Yv3Sgm2z0YoaiyvNHffnIOtgDeLUr?authuser=1#scrollTo=ad9620f3" target="_blank" rel="noopener noreferrer">Colab notebook</a>.</p>
 
@@ -256,23 +256,30 @@
   .model-comparison table { width: 100%; border-collapse: collapse; font: 400 14px/1.5 Arial, sans-serif; }
   .model-comparison th, .model-comparison td { padding: 10px 8px; border-bottom: 1px solid #e2e6ee; text-align: left; vertical-align: top; }
   .model-comparison th { color: #667085; font-size: 12px; font-weight: 500; }
-  .model-comparison td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .model-comparison a { overflow-wrap: anywhere; }
+  .model-comparison td:is(:nth-child(2), :nth-child(3)) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (min-width: 601px) { .model-comparison a { white-space: nowrap; } }
   .model-comparison-note { color: #667085; font: 400 12px/1.5 Arial, sans-serif; margin: 10px 0 0; }
   @media (max-width: 600px) {
     .model-comparison table { font-size: 12px; }
-    .model-comparison th, .model-comparison td { padding: 8px 4px; }
+    .model-comparison table, .model-comparison thead, .model-comparison tbody { display: block; }
+    .model-comparison tr { display: grid; grid-template-columns: 1fr 18% 22% 22%; border-bottom: 1px solid #e2e6ee; }
+    .model-comparison th, .model-comparison td { padding: 8px 3px; border: 0; }
+    .model-comparison th { font-size: clamp(10px, 2.9vw, 12px); }
+    .model-comparison th:last-child { display: none; }
+    .model-comparison td:last-child { grid-column: 1 / -1; padding-top: 0; color: #475467; }
+    .model-comparison td:last-child::before { content: "Requirements · "; color: #667085; }
   }
 </style>
 <div class="model-comparison">
   <table aria-label="Universal Concept Encoder model choices" aria-describedby="model-comparison-note">
-    <thead><tr><th scope="col">Model</th><th scope="col">Num. concepts</th><th scope="col">Multimodal</th><th scope="col">Requirements</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">Concepts</th><th scope="col">Parameters</th><th scope="col">Multimodal</th><th scope="col">Requirements</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a></td><td>62,312</td><td>Yes, via embeddings</td><td>Local CPU or GPU; laptop-friendly</td></tr>
-      <tr><td><a href="https://huggingface.co/klpeng/uce-gemini-80k" target="_blank" rel="noopener noreferrer">uce-gemini</a></td><td>80,513</td><td>Yes, via embeddings</td><td>Gemini Embedding 2 API + local encoder</td></tr>
-      <tr><td><a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a></td><td>64,735</td><td>No; text only</td><td>Local 8B model; GPU recommended, or ~32 GB RAM for CPU backbone weights</td></tr>
+      <tr><td><a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a></td><td>62,311</td><td>319M</td><td>Yes</td><td>Local GPU or CPU (laptop-friendly)</td></tr>
+      <tr><td><a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a></td><td>69,397</td><td>213M</td><td>Yes</td><td>Gemini Embedding 2 API + local encoder</td></tr>
+      <tr><td><a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a></td><td>64,735</td><td>7.77B</td><td>No</td><td>GPU recommended, or ~32 GB RAM for the CPU backbone weights</td></tr>
     </tbody>
   </table>
+  <p class="model-comparison-note" id="model-comparison-note">Parameter counts include the text embedding models bundled with Gemma and Nemotron. For Gemini, the count covers only the local encoder because the embedding model runs via API.</p>
 </div>
 
 <p id="demo-load-error" role="alert" hidden></p>
