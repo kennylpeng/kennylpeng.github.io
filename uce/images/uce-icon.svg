@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Universal Concept Encoders</title>
-  <g fill="#0000ee" stroke="#fff" stroke-width="2">
-    <circle cx="32" cy="32" r="31"/>
-    <path d="M9 12Q32 3 55 12M4 20Q32 13 60 20M19 9L16 18M41 8L43 17M30 2L30 7" fill="none"/>
-    <path d="M9 52Q32 61 55 52M4 44Q32 51 60 44M23 56L21 47M45 55L48 46M34 62L34 57" fill="none"/>
-  </g>
+  <circle cx="32" cy="32" r="31" fill="#0000ee" stroke="#fff" stroke-width="2"/>
   <rect x="1.5" y="19.5" width="61" height="25" rx="4" fill="#fff" stroke="#0000ee" stroke-width="3"/>
   <g fill="none" stroke="#0000ee" stroke-width="4.5">
     <path d="M10 24v10a5 5 0 0 0 10 0V24M38 29c-2-7-12-6-12 3s10 10 12 3M56 25.5H45v13h11M45 32h10"/>
