@@ -371,7 +371,7 @@
 <p><a href="model_card.html">Model card</a> — How we trained the three UCE models and selected their concepts.</p>
 <p><a href="https://arxiv.org/abs/2610.05794">Paper</a> — UCEs are based on our work where we study a theory under which language model representations decompose into unique atomic features.</p>
 
-<h3>Model choices</h3>
+<h3>Choosing a UCE</h3>
 <style>
   .model-comparison table { width: 100%; border-collapse: collapse; font: 400 14px/1.5 Arial, sans-serif; }
   .model-comparison th, .model-comparison td { padding: 10px 8px; border-bottom: 1px solid #e2e6ee; text-align: left; vertical-align: top; }
@@ -391,7 +391,7 @@
   }
 </style>
 <div class="model-comparison">
-  <p>Below, we compare the released UCEs. We suggest <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a> as a lightweight multimodal default, and <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a> for slightly stronger performance on text.</p>
+  <p>We suggest <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a> as a lightweight multimodal default and <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a> for slightly stronger performance on text.</p>
   <table aria-label="Universal Concept Encoder model choices" aria-describedby="model-comparison-note">
     <thead><tr><th scope="col">Model</th><th scope="col">Concepts</th><th scope="col">Parameters</th><th scope="col">Multimodal</th><th scope="col">Requirements</th></tr></thead>
     <tbody>
@@ -425,14 +425,14 @@
 <section id="citations" aria-labelledby="citations-heading">
   <style>
     #citations figure { margin: 0 0 16px; padding: 12px 16px; border: 1px solid #d5e0ed; border-radius: .3rem; }
-    #citations figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 14px/1.4 Arial, sans-serif; }
-    #citations button { font-size: 13px; font-weight: 400; cursor: pointer; }
+    #citations button { display: block; margin: 0 0 6px auto; font-size: 13px; font-weight: 400; cursor: pointer; }
+    @media (min-width: 540px) { #citations button { float: right; margin-left: 12px; } }
     #citations button:is(:hover, :focus-visible) { background: #eaf2fb; }
-    #citations pre { margin: 12px 0 0; font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #citations pre { margin: 0; font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
-  <h3 id="citations-heading">BibTeX</h3>
+  <h3 id="citations-heading">Citation</h3>
   <figure>
-    <figcaption>Paper <button type="button" class="concept-box" aria-label="Copy paper BibTeX">Copy</button></figcaption>
+    <button type="button" class="concept-box" aria-label="Copy paper BibTeX">Copy</button>
     <pre>@misc{peng2026testabletheoryatomicfeatures,
   title = {A Testable Theory of Atomic Features},
   author = {Kenny Peng and Jon Kleinberg and Nikhil Garg},
@@ -444,7 +444,7 @@
 }</pre>
   </figure>
   <figure>
-    <figcaption>Universal Concept Encoders <button type="button" class="concept-box" aria-label="Copy Universal Concept Encoders BibTeX">Copy</button></figcaption>
+    <button type="button" class="concept-box" aria-label="Copy Universal Concept Encoders BibTeX">Copy</button>
     <pre>@misc{peng2026universalconceptencoders,
   title = {Universal Concept Encoders},
   author = {Kenny Peng and Jon Kleinberg and Nikhil Garg},
