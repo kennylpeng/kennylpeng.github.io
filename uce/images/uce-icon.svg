@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Universal Concept Encoders</title>
-  <circle cx="32" cy="32" r="31" fill="#0000ee" stroke="#fff" stroke-width="2"/>
-  <rect x="1.5" y="19.5" width="61" height="25" rx="4" fill="#fff" stroke="#0000ee" stroke-width="3"/>
-  <g fill="none" stroke="#0000ee" stroke-width="4.5">
-    <path d="M10 24v10a5 5 0 0 0 10 0V24M38 29c-2-7-12-6-12 3s10 10 12 3M56 25.5H45v13h11M45 32h10"/>
-  </g>
+  <defs>
+    <radialGradient id="sphere" cx=".5" cy=".5" r=".5" fx=".36" fy=".29">
+      <stop stop-color="#efefff"/>
+      <stop offset=".65" stop-color="#d8dcff"/>
+      <stop offset=".9" stop-color="#b5baff"/>
+      <stop offset="1" stop-color="#949aff"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#sphere)" stroke="#0000ee" stroke-width="2.5"/>
 </svg>
