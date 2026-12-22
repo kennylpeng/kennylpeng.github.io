@@ -4,7 +4,6 @@ layout: null
 {%- capture homepage -%}{% include_relative uce/main.html %}{%- endcapture -%}
 {%- capture head -%}
 <meta charset="utf-8">
-<title>Universal Concept Encoders</title>
 <base href="/uce/">
 {%- endcapture -%}
 {{ homepage | replace_first: '<meta charset="utf-8">', head | replace: 'href="#', 'href="/uce#' }}
