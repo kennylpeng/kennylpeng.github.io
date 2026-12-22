@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/shakespeare.css?v=77504a870ace">
+<link rel="stylesheet" href="styles/shakespeare.css?v=407ffa3bbb61">
 
 <style>
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -14,6 +14,10 @@
   .dataset-caption { margin-top: -.6em; margin-bottom: 1em; color: #6b7280; font: 400 14px/1.5 Arial, sans-serif; }
   .demo-label { display: block; margin: 0 auto 4px; color: #6b7280; font: 400 12px/1.4 Arial, sans-serif; }
   :is(#interview-examples, #math-examples) > div, #artwork-examples img { border-radius: .3rem; }
+  .swipe-hint { display: none; }
+  @media (max-width: 767px) {
+    .swipe-hint { display: block; float: right; }
+  }
   .concept-dropdown { position: relative; margin-bottom: 12px; }
   .concept-select {
     display: block;
@@ -134,7 +138,7 @@
 
 <label class="demo-label" for="interview-concepts-choice">Concept</label>
 <div id="interview-concepts" class="passive-concepts" role="group" aria-label="Interview concepts"></div>
-<p class="demo-label">Activating inputs</p>
+<p class="demo-label"><span class="swipe-hint">↔ Swipe for more</span>Activating inputs</p>
 <div id="interview-examples" role="region" aria-label="Interview examples" tabindex="0"></div>
 
 
@@ -154,7 +158,7 @@
 
 <label class="demo-label" for="artwork-concepts-choice">Concept</label>
 <div id="artwork-concepts" class="passive-concepts" role="group" aria-label="Artwork concepts"></div>
-<p class="demo-label">Activating inputs</p>
+<p class="demo-label"><span class="swipe-hint">↔ Swipe for more</span>Activating inputs</p>
 <div id="artwork-examples" role="region" aria-label="Artwork examples" tabindex="0"></div>
 
 
@@ -171,7 +175,7 @@
 
 <label class="demo-label" for="math-concepts-choice">Concept</label>
 <div id="math-concepts" class="passive-concepts" role="group" aria-label="Olympiad math concepts"></div>
-<p class="demo-label">Activating inputs</p>
+<p class="demo-label"><span class="swipe-hint">↔ Swipe for more</span>Activating inputs</p>
 <div id="math-examples" role="region" aria-label="Olympiad math examples" tabindex="0"></div>
 
 <h3>Quantify themes across Shakespeare</h3>
