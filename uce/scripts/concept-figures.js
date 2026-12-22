@@ -127,7 +127,7 @@ function initializeHeadlineTable(headlineResults, encoder) {
     tag.className = `concept-box ${record.coefficient_raw >= 0 ? 'positive' : 'negative'}`;
     tag.textContent = record.label.replace(/\([^)]*\)/g, '').replace(/, especially\b.*/i, '').trim();
     tag.dataset.conceptId = record.concept_id;
-    tag.title = `Concept ${record.concept_id} · ${encoder.split('/').at(-1)}`;
+    tag.title = `UCE Concept ${record.concept_id} · ${encoder.split('/').at(-1)}`;
     const coefficient = document.createElement('td');
     coefficient.className = record.coefficient_raw >= 0 ? 'positive' : 'negative';
     coefficient.textContent = `${record.coefficient_raw >= 0 ? '+' : '−'}${Math.abs(record.coefficient_raw).toFixed(3)}`;

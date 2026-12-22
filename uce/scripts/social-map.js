@@ -40,7 +40,7 @@ function initializeSocialMap(data) {
     tag.style.fontSize = `${12 + weight * 16}px`;
     tag.tabIndex = index === 0 ? 0 : -1;
     tag.setAttribute('aria-pressed', 'false');
-    tag.setAttribute('aria-label', `${concept.label}: ${percent(concept.prevalence_percent)} of post versions. Concept ${concept.concept_id}, uce-gemma.`);
+    tag.setAttribute('aria-label', `${concept.label}: ${percent(concept.prevalence_percent)} of post versions. UCE Concept ${concept.concept_id}, uce-gemma.`);
     const x = 140 + (concept.x - xMin) / xRange * (width - 280);
     const y = 50 + (1 - (concept.y - yMin) / yRange) * (height - 100);
     const item = { concept, index, tag, weight, x, y };

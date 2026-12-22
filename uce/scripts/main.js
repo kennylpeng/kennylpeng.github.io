@@ -176,7 +176,7 @@ function initializeSite() {
       const metadata = document.createElement('small');
       metadata.className = 'concept-meta';
       const source = conceptSources[concepts.id][index];
-      metadata.textContent = `Concept ${source.id} · ${source.model}`;
+      metadata.textContent = `UCE Concept ${source.id} · ${source.model}`;
       if (source.party) {
         const factor = document.createElement('small');
         factor.className = 'concept-factor';
