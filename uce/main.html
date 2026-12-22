@@ -224,7 +224,7 @@
   </div>
 </figure>
 
-<p>UCEs are efficient. The lightweight uce-gemma runs on a laptop. UCEs are more than 10,000 times more token efficient than language models and decision models on the same task.</p>
+<p>UCEs are efficient. They can run on your laptop, and are more than 10,000 times more token efficient than language models and decision models on the same task.</p>
 
 <p>See UCEs applied to different datasets below.</p>
 
@@ -247,7 +247,6 @@
 
 <h3>Browse artwork</h3>
 <p class="dataset-caption">81,444 artwork images from <a href="https://huggingface.co/datasets/huggan/wikiart#source-data" target="_blank" rel="noopener noreferrer">WikiArt</a>.</p>
-<p>These images were selected with an earlier encoder. The dropdown shows the matching concept IDs in the current Gemma and Gemini dictionaries.</p>
 
 <style>
   #artwork-examples { display: flex; gap: 12px; overflow-x: auto; }
@@ -284,7 +283,7 @@
 <h3>Quantify themes across Shakespeare</h3>
 <p class="dataset-caption">28,098 passages across 38 plays from <a href="https://www.gutenberg.org/ebooks/100" target="_blank" rel="noopener noreferrer">Project Gutenberg’s Complete Works of William Shakespeare</a>.</p>
 
-<p>The five plays where uce-gemma detects the concept most often and the five where it detects it least often.</p>
+<p>Plays where a concept appears the most and the least.</p>
 <label class="demo-label" for="shakespeare-concepts-choice">Concept</label>
 <div id="shakespeare-concepts" class="passive-concepts" role="group" aria-label="Shakespeare concepts" hidden></div>
 <div class="shakespeare-prevalence">
@@ -295,7 +294,7 @@
 </div>
 
 <h3>Predict headline engagement interpretably</h3>
-<p>LASSO regression coefficients for llama-nemotron-uce concepts that predict headline engagement.</p>
+<p>LASSO regression coefficients for concepts that predict headline engagement.</p>
 <p class="dataset-caption">23,157 unique headlines from the <a href="https://huggingface.co/datasets/yanjo-gutenberg/headlines-pairwise-classification" target="_blank" rel="noopener noreferrer">Upworthy headline-pair dataset</a>.</p>
 
 <style>
@@ -322,7 +321,7 @@
 <h3>Visualize social media</h3>
 <p class="dataset-caption">3,998,980 English post versions from <a href="https://bsky.app/" target="_blank" rel="noopener noreferrer">Bluesky</a> (November 23, 2026 snapshot).</p>
 
-<p>This UMAP groups concepts that often occur together. Larger tags indicate higher prevalence. The map uses current uce-gemma IDs and the original snapshot’s scores (≥ 0.92).</p>
+<p>UMAP based on concept co-occurrence, with concepts sized according to prevalence.</p>
 <style>
   .social-map { position: relative; box-sizing: border-box; height: 560px; overflow: hidden; background: #fff; isolation: isolate; touch-action: pan-y; }
   .social-map-world { position: absolute; left: 0; top: 0; width: 1100px; height: 760px; transform-origin: 0 0; }
@@ -339,8 +338,6 @@
 
 <h2>Getting Started</h2>
 
-<p>Use uce-gemma to encode text on a laptop, uce-gemini with Gemini Embedding 2 vectors, or llama-nemotron-uce for text with an 8B backbone. Concept IDs are specific to each model, so use the dictionary that comes with your download.</p>
-
 <p><img class="resource-logo" src="images/logos/huggingface.svg" alt="" width="30" height="30">Download from Hugging Face: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>.</p>
 
 <p><img class="resource-logo" src="images/logos/colab.png" alt="" width="30" height="30">Try uce-gemma in a <a href="https://colab.research.google.com/github/kennylpeng/UCE/blob/main/notebooks/quickstart.ipynb" target="_blank" rel="noopener noreferrer">Colab notebook</a>.</p>
@@ -351,6 +348,8 @@
 
 <p><a href="evaluation.html">Evaluations</a> — Experimental setup, results, and comparisons with other methods.</p>
 <p><a href="model_card.html">Model card</a> — How we trained the three UCE models and selected their concepts.</p>
+<p><a href="https://arxiv.org/abs/2610.05794">Paper</a> — UCEs are based on our work where we study a theory under which language model representations decompose into unique atomic features.</p>
+
 <h3>Model choices</h3>
 <style>
   .model-comparison table { width: 100%; border-collapse: collapse; font: 400 14px/1.5 Arial, sans-serif; }
@@ -371,15 +370,15 @@
   }
 </style>
 <div class="model-comparison">
+  <p>Below, we compare the released UCEs. We suggest <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a> as a lightweight multimodal default, and <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a> for slightly stronger performance on text.</p>
   <table aria-label="Universal Concept Encoder model choices" aria-describedby="model-comparison-note">
     <thead><tr><th scope="col">Model</th><th scope="col">Concepts</th><th scope="col">Parameters</th><th scope="col">Multimodal</th><th scope="col">Requirements</th></tr></thead>
     <tbody>
       <tr><td><a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a></td><td>62,311</td><td>319M</td><td>Yes</td><td>Local GPU or CPU (laptop-friendly)</td></tr>
       <tr><td><a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a></td><td>69,397</td><td>213M</td><td>Yes</td><td>Gemini Embedding 2 API + local encoder</td></tr>
-      <tr><td><a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a></td><td>64,735</td><td>7.77B</td><td>No</td><td>GPU recommended, or ~32 GB RAM for the CPU backbone weights</td></tr>
+      <tr><td><a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a></td><td>64,735</td><td>7.77B</td><td>No</td><td>GPU</td></tr>
     </tbody>
   </table>
-  <p class="model-comparison-note" id="model-comparison-note">Gemma and Nemotron include their text embedding models. Gemini’s count covers only the local encoder. For non-text inputs, supply compatible embeddings to Gemma or Gemini.</p>
 </div>
 
 <p id="demo-load-error" role="alert" hidden></p>
@@ -401,3 +400,53 @@
 <script src="scripts/main.js?v=00a991c63179" defer></script>
 <script src="scripts/concept-sphere.js?v=eaf42f2c10dd" defer></script>
 <script src="scripts/hero-sphere.js?v=710fdb1c1ace" defer></script>
+
+<section id="citations" aria-labelledby="citations-heading">
+  <style>
+    #citations figure { margin: 0 0 16px; padding: 12px 16px; border: 1px solid #d5e0ed; border-radius: .3rem; }
+    #citations figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 14px/1.4 Arial, sans-serif; }
+    #citations button { font-size: 13px; font-weight: 400; cursor: pointer; }
+    #citations button:is(:hover, :focus-visible) { background: #eaf2fb; }
+    #citations pre { margin: 12px 0 0; font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+  <h3 id="citations-heading">BibTeX</h3>
+  <figure>
+    <figcaption>Paper <button type="button" class="concept-box" aria-label="Copy paper BibTeX">Copy</button></figcaption>
+    <pre>@misc{peng2026testabletheoryatomicfeatures,
+  title = {A Testable Theory of Atomic Features},
+  author = {Kenny Peng and Jon Kleinberg and Nikhil Garg},
+  year = {2026},
+  eprint = {2610.05794},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2610.05794}
+}</pre>
+  </figure>
+  <figure>
+    <figcaption>Universal Concept Encoders <button type="button" class="concept-box" aria-label="Copy Universal Concept Encoders BibTeX">Copy</button></figcaption>
+    <pre>@misc{peng2026universalconceptencoders,
+  title = {Universal Concept Encoders},
+  author = {Kenny Peng and Jon Kleinberg and Nikhil Garg},
+  year = {2026},
+  url = {https://kennypeng.me/uce}
+}</pre>
+  </figure>
+</section>
+<script>
+  for (const block of document.querySelectorAll('#citations figure')) {
+    const button = block.querySelector('button');
+    const entry = block.querySelector('pre');
+    let reset;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(entry.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection().selectAllChildren(entry);
+        button.textContent = 'Selected';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+  }
+</script>
