@@ -43,8 +43,6 @@
 
       <p class="reading-width reading-copy">We encode the training texts and select the concepts most enriched in each category. An LLM judge then checks for those concepts in held-out texts using their labels.</p>
 
-      <p class="reading-width reading-copy">Averaged across the six datasets, the judge’s annotations supported 83.13% of the hypotheses selected by llama-nemotron-uce, 81.04% for uce-gemma and 76.88% for uce-gemini. The corresponding figures were 80.00% for HypotheSAEs and 71.88% for T-SAE.</p>
-
       <p class="reading-width reading-copy"><strong>Datasets</strong></p>
       <ul class="reading-width reading-copy reading-list">
         <li><a href="https://huggingface.co/datasets/Jacobvs/PoliticalTweets" target="_blank" rel="noopener noreferrer">PoliticalTweets</a>: Democrat versus Republican tweets.</li>
@@ -178,12 +176,6 @@
         <li><strong>State the prediction.</strong> Each selection predicts that the concept will be more prevalent in that category on new texts. A concept selected for two categories gives two hypotheses. Across 16 categories and five methods, this yields 1,600 hypotheses.</li>
         <li><strong>Collect test judgments.</strong> For each distinct selected concept and test text, we give <code>gpt-6-luna</code> the label and text and ask for a yes or no answer with a short explanation. The prompt omits the category, activation score and predicted direction. We reuse judgments only when the label, text, prompt and judge settings match.</li>
       </ol>
-
-      <aside class="worked-example" aria-labelledby="news-example">
-        <h5 id="news-example">A worked example from AG News</h5>
-        <p class="reading-copy">On the training split, llama-nemotron-uce activated <span class="concept-box hypothesis-tag supported">Olympic Games and related topics</span> for 570 of 2,000 sports articles (28.5%) and 69 of 6,000 other articles (1.15%). This put the concept among the top 20 for sports.</p>
-        <p class="reading-copy">On the test split, the judge identified the concept in 53.85% of sports articles and 8.75% of other articles. The difference of <strong>45.10 percentage points</strong> was statistically significant after correction. The hypothesis predicted the direction of the difference, so it counts as supported even though the judge and encoder estimated different rates.</p>
-      </aside>
 
       <h4>How to read the performance measures</h4>
       <h5>Do the predicted differences hold up?</h5>
