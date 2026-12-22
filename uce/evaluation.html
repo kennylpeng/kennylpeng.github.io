@@ -6,8 +6,6 @@
   <title>Evaluation · Universal Concept Encoders</title>
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/evaluation.css?v=40c90f3c6748">
-  <link rel="stylesheet" href="styles/footnotes.css">
-  <script defer src="scripts/footnotes.js?v=29ae8ed73799"></script>
   <script defer src="data/evaluation.js?v=350099bd02c8"></script>
   <script defer src="scripts/evaluation.js?v=7a2f2950dfcf"></script>
   <script defer src="data/evaluation-hypotheses.js?v=61fd65448d71"></script>
@@ -38,8 +36,8 @@
       <p class="reading-width reading-copy"><strong>Methods and baselines</strong></p>
       <ul class="reading-width reading-copy reading-list">
         <li>Universal Concept Encoders: <a href="https://huggingface.co/klpeng/uce-gemma" target="_blank" rel="noopener noreferrer">uce-gemma</a>, <a href="https://huggingface.co/klpeng/llama-nemotron-uce" target="_blank" rel="noopener noreferrer">llama-nemotron-uce</a>, <a href="https://huggingface.co/klpeng/uce-gemini" target="_blank" rel="noopener noreferrer">uce-gemini</a>.</li>
-        <li><a href="https://github.com/rmovva/HypotheSAEs" target="_blank" rel="noopener noreferrer">HypotheSAEs</a>: a sparse autoencoder and concept descriptions learned separately for each dataset.</li>
-        <li><a href="https://github.com/AI4LIFE-GROUP/temporal-saes" target="_blank" rel="noopener noreferrer">T-SAE</a>: a pretrained token-level sparse autoencoder with its existing labels.<sup><a href="#fn-tsae" id="fnref-tsae" role="doc-noteref" data-footnote aria-label="Footnote 1">1</a></sup></li>
+        <li><a href="https://github.com/rmovva/HypotheSAEs" target="_blank" rel="noopener noreferrer">HypotheSAEs</a> (<a href="https://proceedings.mlr.press/v267/movva25a.html" target="_blank" rel="noopener noreferrer">Movva et al., 2025</a>) trains a sparse autoencoder and generates concept descriptions separately for each dataset.</li>
+        <li><a href="https://github.com/AI4LIFE-GROUP/temporal-saes" target="_blank" rel="noopener noreferrer">T-SAE</a> is a pretrained token-level sparse autoencoder also used to analyze survey responses (<a href="https://arxiv.org/pdf/2511.01680" target="_blank" rel="noopener noreferrer">Carlson, 2026</a>). We use its existing labels.</li>
       </ul>
       <p class="reading-width reading-copy">All methods use the same train/test splits.</p>
       <figure class="protocol" aria-label="Evaluation protocol. Encode, select, and evaluate.">
@@ -109,6 +107,7 @@
     <div class="appendix-band">
     <section class="reading-section baseline-appendix reading-width" aria-labelledby="baselines-heading">
       <h3 id="baselines-heading">Appendix — Methods and evaluation</h3>
+      <p class="reading-copy"><em>GPT-6.3 Astra generated this appendix.</em></p>
       <p class="reading-copy">Do the differences a method discovers hold up on new texts? Do its activations agree with a judge’s reading of the labels? How much information about the categories do the selected concepts capture together?</p>
 
       <h4>Data and splits</h4>
@@ -186,12 +185,6 @@
       <h5>Missing judgments and overall scores</h5>
       <p class="reading-copy">Prevalence tests and F1 scores use only valid yes/no answers. Regression requires a judgment for every selected concept. One RLHF Helpful pair had an incomplete judgment for llama-nemotron-uce, so we excluded both responses from that regression. All other regressions used the full test split.</p>
       <p class="reading-copy">For each metric, the <strong>Overall</strong> row is the arithmetic mean of the six dataset scores. Each dataset receives the same weight regardless of its number of texts or categories.</p>
-    </section>
-    <section class="footnotes reading-width" role="doc-endnotes" aria-labelledby="notes-heading">
-      <h3 id="notes-heading">Notes</h3>
-      <ol>
-        <li id="fn-tsae" role="doc-endnote"><span class="footnote-content">T-SAE was also used by Jacob Carlson in <a href="https://arxiv.org/pdf/2511.01680" target="_blank" rel="noopener noreferrer"><cite>Interpretable Discovery from Unstructured Data: A High-Dimensional Approach</cite></a>.</span><a class="footnote-back" href="#fnref-tsae" role="doc-backlink" aria-label="Back to footnote 1 reference">↩</a></li>
-      </ol>
     </section>
     </div>
   </main>
